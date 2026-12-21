@@ -83,8 +83,8 @@ input,textarea{font-family:inherit}
 
 /* board */
 .board-card{background:linear-gradient(160deg,#fff8ea,#fdeed3);border:2px solid var(--line);border-radius:26px;
-  box-shadow:var(--shadow);padding:14px}
-.board{position:relative;width:min(100%,640px);aspect-ratio:1;margin:0 auto}
+  box-shadow:var(--shadow);padding:8px}
+.board{position:relative;width:min(100%,720px);aspect-ratio:1;margin:0 auto}
 .board .table-center{position:absolute;inset:21%;border-radius:50%;
   background:radial-gradient(circle at 50% 38%,#fffdf8,#f7e3c2);
   border:6px solid #e3c491;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -106,11 +106,6 @@ input,textarea{font-family:inherit}
 .pawn.active{outline:3px solid var(--ink);outline-offset:1px;animation:bob 1s ease-in-out infinite}
 @keyframes bob{0%,100%{margin-top:0}50%{margin-top:-6px}}
 @media(prefers-reduced-motion:reduce){.pawn.active{animation:none}.pawn{transition:none}}
-.legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
-.legend span,.legend button{font-size:13.5px;font-weight:800;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 11px}
-.legend button{font-family:inherit;color:var(--ink);min-height:40px;cursor:pointer;transition:border-color .12s}
-.legend button:hover{border-color:var(--accent2)}
-.legend button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 
 /* sidebar */
 .side{display:flex;flex-direction:column;gap:14px}
@@ -360,15 +355,13 @@ footer{text-align:center;color:var(--muted);font-weight:700;margin-top:26px;font
   .turn-banner{font-size:27px;padding:14px 22px}
   .icon-btn{font-size:17px;padding:13px 20px}
   .icon-btn:hover{border-color:var(--accent2)}
-  .game-grid{grid-template-columns:minmax(0,1fr) 372px;gap:22px}
-  .board-card{padding:18px}
-  .board{width:min(100%,calc(100vh - 268px),760px)}
+  .game-grid{grid-template-columns:minmax(0,1fr) 320px;gap:16px}
+  .board-card{padding:10px}
+  .board{width:min(100%,calc(100dvh - 104px),980px)}
   .tile .ic{font-size:30px}
   .tile .nm{font-size:13px}
   .pawn{font-size:17px}
-  .legend{margin-top:14px}
-  .legend button{font-size:14.5px;min-height:42px;padding:6px 14px}
-  .side{gap:16px;position:sticky;top:20px}
+      .side{gap:16px;position:sticky;top:20px}
   .panel{padding:20px}
   .panel h3{font-size:21px}
   .dice{width:96px;height:96px}
@@ -406,7 +399,7 @@ footer{text-align:center;color:var(--muted);font-weight:700;margin-top:26px;font
 }
 @media(min-width:1600px){
   .wrap{max-width:1320px}
-  .game-grid{grid-template-columns:minmax(0,1fr) 400px}
+  .game-grid{grid-template-columns:minmax(0,1fr) 340px}
 }
 
 /* ================= FIT-TO-SCREEN (computer / projector) =================
@@ -418,32 +411,29 @@ footer{text-align:center;color:var(--muted);font-weight:700;margin-top:26px;font
   body:has(#screen-game:not(.hidden)){height:100dvh;overflow:hidden}
   body:has(#screen-game:not(.hidden)){min-height:0}
   .wrap:has(#screen-game:not(.hidden)){height:100dvh;max-width:min(1560px,100%);
-    padding:12px 24px;display:flex;flex-direction:column}
+    padding:8px 16px;display:flex;flex-direction:column}
   #screen-game:not(.hidden){flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 
   /* compact one-line header */
-  .topbar{flex:none;flex-wrap:nowrap;margin-bottom:10px}
-  .turn-banner{font-size:clamp(20px,2vw,26px);padding:9px 18px;white-space:nowrap;
+  .topbar{flex:none;flex-wrap:nowrap;margin-bottom:8px}
+  .turn-banner{font-size:clamp(19px,1.8vw,24px);padding:7px 16px;white-space:nowrap;
     overflow:hidden;text-overflow:ellipsis}
   .turn-banner small{display:inline;margin-inline-start:14px;font-size:14.5px}
-  .icon-btn{flex:none;padding:10px 16px;white-space:nowrap}
+  .icon-btn{flex:none;padding:8px 14px;white-space:nowrap}
 
-  .game-grid{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,1fr) 360px;
-    gap:20px;align-items:stretch}
+  .game-grid{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,1fr) 320px;
+    gap:16px;align-items:stretch}
   .board-card{display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:14px;min-height:0;overflow:hidden}
-  /* diameter = free width, or screen height minus header + legend + paddings */
-  .board{flex:none;width:min(100%,calc(100dvh - 232px),820px)}
-  .tile .ic{font-size:clamp(17px,3.9dvh,30px)}
-  .tile .nm{font-size:clamp(9.5px,1.7dvh,13px)}
+    padding:8px;min-height:0;overflow:hidden}
+  /* diameter = free width, or screen height minus only the compact header */
+  .board{flex:none;width:min(100%,calc(100dvh - 104px),980px)}
+  .tile .ic{font-size:clamp(17px,4.2dvh,34px)}
+  .tile .nm{font-size:clamp(9.5px,1.9dvh,14.5px)}
   .pawn{font-size:clamp(11px,2.2dvh,17px)}
   .board .table-center .big{font-size:clamp(30px,7dvh,54px)}
   .board .table-center .cap{font-size:clamp(14px,2.7dvh,21px)}
   .board .table-center .sub{font-size:clamp(11px,1.9dvh,15px)}
-  .legend{flex:none;margin-top:10px;gap:6px}
-  .legend span,.legend button{font-size:13px;min-height:36px;padding:5px 11px;
-    display:inline-flex;align-items:center}
-
+    
   /* side panel: full height, scrolls only inside itself if needed */
   .side{height:100%;min-height:0;overflow-y:auto;position:static;gap:14px;
     padding-inline-end:2px;scrollbar-width:thin}
@@ -455,11 +445,11 @@ footer{text-align:center;color:var(--muted);font-weight:700;margin-top:26px;font
   .passport span{width:26px;height:26px;font-size:14px}
 }
 @media(min-width:861px) and (max-width:1100px){
-  .wrap:has(#screen-game:not(.hidden)){padding:12px 16px}
-  .game-grid{grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+  .wrap:has(#screen-game:not(.hidden)){padding:8px 12px}
+  .game-grid{grid-template-columns:minmax(0,1fr) 280px;gap:12px}
 }
 @media(min-width:1600px){
-  .game-grid{grid-template-columns:minmax(0,1fr) 400px}
+  .game-grid{grid-template-columns:minmax(0,1fr) 340px}
 }
 
 /* opening screen: scale with screen height so it fits without scrolling */
@@ -565,7 +555,6 @@ footer{text-align:center;color:var(--muted);font-weight:700;margin-top:26px;font
             <div class="sub">כל הדרכים מובילות לאירוח</div>
           </div>
         </div>
-        <div class="legend" id="legend"></div>
       </div>
       <div class="side">
         <div class="panel">
@@ -1042,10 +1031,6 @@ function buildBoard(){
     d.style.background=team.color;d.textContent=i+1;d.title=team.name;
     board.appendChild(d);
   });
-  $("legend").innerHTML=CULTURE_IDS.map(function(id){
-    return '<button type="button" data-culture="'+id+'" title="לחצו כדי ללמוד על התרבות">'+CULTURES[id].icon+" "+esc(CULTURES[id].name)+"</button>";}).join("")
-    +Object.keys(SPECIALS).map(function(k){return "<span>"+SPECIALS[k].icon+" "+esc(SPECIALS[k].name)+"</span>";}).join("");
-  bindCultureButtons($("legend"));
   placePawns();
 }
 function placePawns(){
