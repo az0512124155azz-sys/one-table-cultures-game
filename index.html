@@ -1,0 +1,1664 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>שולחן אחד: המירוץ בין התרבויות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Rubik:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf3e3; --bg2:#fbe8cd; --ink:#2b1d12; --muted:#6b5744;
+  --card:#fffdf8; --line:#ecd9bd; --accent:#c2410c; --accent2:#0f766e;
+  --good:#15803d; --bad:#b91c1c; --gold:#d97706;
+  --shadow:0 10px 30px rgba(120,72,20,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Heebo",system-ui,sans-serif;background:
+  radial-gradient(900px 500px at 85% -5%,#ffe3b3 0,transparent 60%),
+  radial-gradient(800px 500px at 5% 0%,#d7f0e8 0,transparent 55%),
+  linear-gradient(180deg,var(--bg),var(--bg2));
+  color:var(--ink);min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3{font-family:"Rubik","Heebo",sans-serif;margin:0}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+input,textarea{font-family:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+.hidden{display:none!important}
+
+/* ---------- opening ---------- */
+.hero{text-align:center;padding:14px 6px 6px}
+.table-visual{position:relative;width:190px;height:190px;margin:2px auto 6px}
+.table-visual .plate{position:absolute;inset:38px;border-radius:50%;background:#fffdf8;border:5px solid #e8cfa5;
+  display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:var(--shadow)}
+.table-visual .orbit{position:absolute;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:24px;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.18);transform:translate(-50%,-50%)}
+.hero h1{font-size:clamp(34px,6.5vw,58px);font-weight:900;line-height:1.12}
+.hero h1 .hl{color:var(--accent)}
+.hero p{font-size:clamp(17px,2.6vw,21px);color:var(--muted);max-width:760px;margin:12px auto 0;line-height:1.55;font-weight:500}
+.setup{background:var(--card);border:2px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+  padding:22px;margin:24px auto 0;max-width:860px;text-align:right}
+.setup h2{font-size:22px;margin-bottom:6px}
+.setup .lbl{font-weight:800;margin:18px 0 8px;font-size:17px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:120px;border:2px solid var(--line);background:#fff;border-radius:14px;
+  font-size:17px;font-weight:800;padding:10px 8px;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.team-row{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.team-row .pawn-dot{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);flex:none;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:16px}
+.team-row input{flex:1;min-width:150px;font-size:18px;font-weight:700;padding:11px 14px;border:2px solid var(--line);
+  border-radius:14px;background:#fff;color:var(--ink)}
+.swatches{display:flex;gap:6px}
+.swatches button{width:36px;height:36px;min-height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3);padding:0}
+.swatches button[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:1px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.btn{border:none;border-radius:16px;font-size:19px;font-weight:900;padding:14px 30px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(194,65,12,.35)}
+.btn-ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn-teal{background:var(--accent2);color:#fff}
+.culture-strip{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.culture-strip button{background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 14px;
+  font-weight:800;font-size:15px;font-family:inherit;color:var(--ink);min-height:44px;cursor:pointer;
+  transition:transform .12s,border-color .12s}
+.culture-strip button:hover{border-color:var(--accent2)}
+.culture-strip button:active{transform:scale(.96)}
+.culture-strip button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.culture-hint{text-align:center;margin-top:8px;font-size:14px;font-weight:700;color:var(--muted)}
+
+/* ---------- game layout ---------- */
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.turn-banner{flex:1;min-width:230px;background:var(--card);border:2px solid var(--line);border-radius:18px;
+  padding:12px 18px;font-size:clamp(19px,3vw,26px);font-weight:900;box-shadow:var(--shadow)}
+.turn-banner .dot{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-3px;margin-inline-end:8px;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3)}
+.turn-banner small{display:block;font-size:15px;color:var(--muted);font-weight:700}
+.icon-btn{background:#fff;border:2px solid var(--line);border-radius:14px;font-size:16px;font-weight:800;padding:10px 16px;color:var(--ink)}
+.game-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);gap:18px;align-items:start}
+@media(max-width:860px){.game-grid{grid-template-columns:1fr}}
+
+/* board */
+.board-card{background:linear-gradient(160deg,#fff8ea,#fdeed3);border:2px solid var(--line);border-radius:26px;
+  box-shadow:var(--shadow);padding:14px}
+.board{position:relative;width:min(100%,640px);aspect-ratio:1;margin:0 auto}
+.board .table-center{position:absolute;inset:21%;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,#fffdf8,#f7e3c2);
+  border:6px solid #e3c491;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:10px;box-shadow:inset 0 0 0 6px #fff8ea,0 8px 24px rgba(120,72,20,.18)}
+.board .table-center .big{font-size:clamp(34px,7vw,54px);line-height:1}
+.board .table-center .cap{font-family:"Rubik";font-weight:900;font-size:clamp(15px,2.6vw,21px);margin-top:4px}
+.board .table-center .sub{color:var(--muted);font-weight:700;font-size:clamp(12px,2vw,15px)}
+.tile{position:absolute;width:12.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:26%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  border:3px solid #fff;box-shadow:0 4px 12px rgba(90,55,15,.22);color:#fff;text-align:center;padding:2px}
+.tile .ic{font-size:clamp(17px,3.6vw,27px);line-height:1.05}
+.tile .nm{font-size:clamp(8.5px,1.6vw,12px);font-weight:900;line-height:1.1;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.tile.special{background:#fffdf8;color:var(--ink);border-style:dashed;border-color:var(--gold)}
+.tile.special .nm{text-shadow:none}
+.tile.landed{outline:4px solid var(--ink);outline-offset:2px;z-index:3}
+.pawn{position:absolute;width:6.4%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
+  border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.35);z-index:5;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:900;font-size:clamp(11px,2.2vw,16px);transition:left .34s ease,top .34s ease}
+.pawn.active{outline:3px solid var(--ink);outline-offset:1px;animation:bob 1s ease-in-out infinite}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-6px}}
+@media(prefers-reduced-motion:reduce){.pawn.active{animation:none}.pawn{transition:none}}
+.legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.legend span,.legend button{font-size:13.5px;font-weight:800;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 11px}
+.legend button{font-family:inherit;color:var(--ink);min-height:40px;cursor:pointer;transition:border-color .12s}
+.legend button:hover{border-color:var(--accent2)}
+.legend button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+
+/* sidebar */
+.side{display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px}
+.panel h3{font-size:19px;margin-bottom:10px}
+.dice-row{display:flex;align-items:center;gap:16px}
+.dice{width:84px;height:84px;flex:none;background:#fff;border:3px solid var(--ink);border-radius:18px;
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:12px;gap:2px}
+.dice i{border-radius:50%;align-self:center;justify-self:center;width:15px;height:15px}
+.dice i.on{background:var(--ink)}
+.dice.rolling{animation:shake .45s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(9deg) scale(1.05)}75%{transform:rotate(-9deg) scale(1.05)}}
+.roll-btn{flex:1;background:var(--accent);color:#fff;border:none;border-radius:16px;font-size:21px;font-weight:900;padding:16px 10px;
+  box-shadow:0 8px 20px rgba(194,65,12,.32)}
+.roll-btn:disabled{background:#cdb894;box-shadow:none;cursor:default}
+.final-btn{width:100%;margin-top:10px;background:linear-gradient(90deg,#b45309,#d97706);color:#fff;border:none;
+  border-radius:16px;font-size:19px;font-weight:900;padding:14px}
+.status-line{margin-top:12px;font-size:17px;font-weight:700;color:var(--muted);min-height:26px;line-height:1.45}
+.score-row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;border:2px solid transparent}
+.score-row.current{border-color:var(--ink);background:#fff7e8}
+.score-row .dot{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3)}
+.score-row .who{flex:1;min-width:0}
+.score-row .who b{font-size:17px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.passport{display:flex;gap:3px;margin-top:3px}
+.passport span{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;
+  background:#f3e7d2;border:1.5px dashed #d8bf96;filter:grayscale(1);opacity:.45}
+.passport span.got{filter:none;opacity:1;border-style:solid;border-color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.score-row .pts{font-family:"Rubik";font-size:24px;font-weight:900;text-align:center}
+.score-row .pts small{display:block;font-size:11px;color:var(--muted);font-family:"Heebo";font-weight:800}
+.dup-note{font-size:13px;color:var(--muted);font-weight:700}
+
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(43,29,18,.62);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:700px){.overlay{align-items:center;padding:20px}}
+.sheet{background:var(--card);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;
+  padding:24px 22px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:var(--shadow)}
+@media(min-width:700px){.sheet{border-radius:26px}}
+.chip{display:inline-block;border-radius:999px;padding:6px 16px;color:#fff;font-weight:900;font-size:16px;margin-bottom:12px}
+.sheet h2{font-size:clamp(24px,4.5vw,32px);line-height:1.3}
+.sheet .q{font-size:clamp(19px,3.4vw,24px);font-weight:700;line-height:1.5;margin:12px 0 18px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:right;background:#fff;border:2.5px solid var(--line);border-radius:16px;
+  font-size:18px;font-weight:700;padding:14px 18px;color:var(--ink);line-height:1.4}
+.opts button:hover{border-color:var(--accent2)}
+.opts button.correct{background:#dcfce7;border-color:var(--good)}
+.opts button.wrong{background:#fee2e2;border-color:var(--bad)}
+.opts button:disabled{cursor:default;opacity:.92}
+.feedback{margin-top:18px;border-radius:16px;padding:16px 18px;font-size:18px;line-height:1.55;font-weight:600}
+.feedback.good{background:#dcfce7;border:2px solid #86efac}
+.feedback.bad{background:#fef3c7;border:2px solid #fcd34d}
+.feedback b{font-size:20px}
+.continue-btn{width:100%;margin-top:18px;background:var(--accent2);color:#fff;border:none;border-radius:16px;
+  font-size:20px;font-weight:900;padding:16px}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.match-grid h4{margin:0 0 8px;font-size:16px;color:var(--muted)}
+.match-grid .col{display:grid;gap:10px;align-content:start}
+.match-grid button{background:#fff;border:2.5px solid var(--line);border-radius:14px;font-size:17px;font-weight:800;
+  padding:13px 12px;color:var(--ink);line-height:1.35}
+.match-grid button.sel{border-color:var(--accent);background:#ffedd5}
+.match-grid button.done{background:#dcfce7;border-color:var(--good);opacity:.75}
+.match-grid button.shake{animation:shk .35s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
+.reflection{font-size:17.5px;line-height:1.65}
+.reflection p{margin:0 0 6px}
+.reflection h3{margin:20px 0 6px;font-size:20px}
+.reflection .refl-names{text-align:center;font-weight:900;font-size:18px;color:var(--muted);margin:4px 0 2px}
+.reflection .refl-intro{text-align:center;color:var(--muted);font-weight:700}
+.close-x{float:left;background:#f3e7d2;border:none;width:44px;height:44px;border-radius:50%;font-size:20px;font-weight:900;color:var(--ink)}
+/* ---------- presentation (מצגת) ---------- */
+.pres{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;color:var(--ink);
+  background:radial-gradient(1000px 560px at 85% -5%,#ffe3b3 0,transparent 60%),
+  radial-gradient(900px 560px at 5% 0%,#d7f0e8 0,transparent 55%),
+  linear-gradient(180deg,var(--bg),var(--bg2))}
+.pres-top{display:flex;align-items:center;gap:12px;padding:14px 18px 4px}
+.pres-top .pres-name{font-family:"Rubik";font-weight:900;font-size:clamp(16px,2.4vw,21px)}
+.pres-top .pres-count{margin-inline-start:auto;font-weight:900;font-size:clamp(15px,2.2vw,19px);color:var(--muted);
+  background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 16px;white-space:nowrap}
+.pres-icon-btn{background:#fff;border:2px solid var(--line);border-radius:50%;width:50px;height:50px;flex:none;
+  font-size:21px;font-weight:900;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.pres-icon-btn:hover{border-color:var(--accent2)}
+.pres-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 22px;overflow:auto;cursor:pointer}
+.pres-slide{width:min(1120px,100%);text-align:center;animation:presIn .35s ease}
+@keyframes presIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pres-slide{animation:none}}
+.pres-slide .pres-kicker{font-size:clamp(38px,7vw,64px);line-height:1.1}
+.pres-slide h2{font-size:clamp(38px,6.4vw,68px);font-weight:900;line-height:1.15;margin:8px 0 14px}
+.pres-slide h2 .hl{color:var(--accent)}
+.pres-slide p{font-size:clamp(21px,3.4vw,33px);line-height:1.55;font-weight:600;color:#463322;margin:0 auto;max-width:920px}
+.pres-slide p+p{margin-top:14px}
+.pres-names{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.pres-names span{background:#fff;border:2.5px solid var(--line);border-radius:999px;padding:9px 26px;
+  font-size:clamp(19px,3vw,26px);font-weight:900;box-shadow:var(--shadow)}
+.pres-class{margin-top:16px;font-size:clamp(18px,2.8vw,24px);font-weight:800;color:var(--muted)}
+.pres-cultures{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px auto 6px;max-width:980px}
+.pres-cultures .pc{background:#fff;border:3px solid var(--line);border-radius:22px;padding:18px 8px;box-shadow:var(--shadow)}
+.pres-cultures .pc .ic{font-size:clamp(38px,6vw,56px);line-height:1.1}
+.pres-cultures .pc .nm{font-family:"Rubik";font-weight:900;font-size:clamp(17px,2.6vw,24px);margin-top:6px;line-height:1.25}
+.pres-note{margin-top:20px!important;font-size:clamp(19px,3vw,27px)!important;font-weight:800!important;color:var(--accent2)!important}
+.pres-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:26px auto 6px;max-width:1080px;text-align:center}
+.pres-steps .st{background:#fff;border:3px solid var(--line);border-radius:22px;padding:18px 10px;box-shadow:var(--shadow)}
+.pres-steps .st .num{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:var(--accent);color:#fff;
+  font-family:"Rubik";font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center}
+.pres-steps .st .tx{font-size:clamp(16px,2.3vw,21px);font-weight:800;line-height:1.4}
+.pres-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px auto 6px;max-width:940px}
+.pres-stats .stat{background:#fff;border:3px solid var(--line);border-radius:24px;padding:20px 12px;box-shadow:var(--shadow)}
+.pres-stats .stat .big{font-family:"Rubik";font-weight:900;font-size:clamp(46px,8vw,76px);line-height:1;color:var(--accent)}
+.pres-stats .stat .cap{font-size:clamp(17px,2.6vw,23px);font-weight:800;line-height:1.4;margin-top:8px}
+.pres-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:24px auto 6px;max-width:940px}
+.pres-cards .fc{background:#fff;border:3px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:14px;text-align:right}
+.pres-cards .fc .ic{font-size:clamp(36px,5.5vw,52px);flex:none;line-height:1}
+.pres-cards .fc .tx{font-size:clamp(18px,2.8vw,25px);font-weight:800;line-height:1.4}
+.pres-people{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px auto 6px;max-width:1040px}
+.pres-people .person{background:#fff;border:3px solid var(--line);border-radius:24px;padding:22px 12px;box-shadow:var(--shadow)}
+.pres-people .person .ic{font-size:clamp(40px,6vw,56px);line-height:1.1}
+.pres-people .person .nm{font-family:"Rubik";font-weight:900;font-size:clamp(24px,3.6vw,34px);margin:8px 0 6px}
+.pres-people .person .role{font-size:clamp(16px,2.4vw,21px);font-weight:700;line-height:1.45;color:var(--muted)}
+.pres-controls{display:flex;align-items:center;gap:14px;padding:12px 18px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.pres-nav{border:none;border-radius:16px;font-size:clamp(18px,2.8vw,23px);font-weight:900;padding:15px 30px;min-height:56px;flex:none}
+.pres-nav.next{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(194,65,12,.35)}
+.pres-nav.prev{background:#fff;color:var(--ink);border:2.5px solid var(--line)}
+.pres-nav:disabled{opacity:.4;box-shadow:none;cursor:default}
+.pres-dots{flex:1;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pres-dots button{width:16px;height:16px;min-height:16px;border-radius:50%;border:2px solid #c9a86f;background:#fff;padding:0}
+.pres-dots button.on{background:var(--accent);border-color:var(--accent);transform:scale(1.25)}
+.pres-how{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px auto 6px;max-width:1040px;text-align:right}
+.pres-how .how{background:#fff;border:3px solid var(--line);border-radius:22px;padding:16px 20px;box-shadow:var(--shadow)}
+.pres-how .how h3{font-size:clamp(20px,3vw,27px);margin-bottom:6px}
+.pres-how .how p{font-size:clamp(17px,2.5vw,22px);line-height:1.5;font-weight:600;margin:0}
+.pres-stage:has(.pres-how){align-items:flex-start}
+.pres-slide:has(.pres-how) h2{font-size:clamp(32px,4.6vw,48px);margin:2px 0 8px}
+.pres-slide:has(.pres-how) .pres-steps{margin:12px auto 4px}
+.pres-slide:has(.pres-how) .pres-steps .st{padding:12px 8px}
+.pres-slide:has(.pres-how) .pres-steps .st .num{width:40px;height:40px;font-size:21px;margin-bottom:6px}
+.pres-slide:has(.pres-how) .pres-how{gap:10px;margin:14px auto 4px}
+.pres-slide:has(.pres-how) .pres-how .how{padding:12px 18px}
+.pres-slide:has(.pres-how) .pres-how .how h3{font-size:clamp(19px,2.5vw,24px);margin-bottom:3px}
+.pres-slide:has(.pres-how) .pres-how .how p{font-size:clamp(16px,2.1vw,19.5px);line-height:1.42}
+.pres-back{margin-top:28px;background:var(--accent2);color:#fff;border:none;border-radius:18px;
+  font-size:clamp(20px,3.2vw,27px);font-weight:900;padding:16px 40px;box-shadow:0 8px 20px rgba(15,118,110,.32)}
+@media(max-width:760px){
+  .pres-cultures{grid-template-columns:repeat(3,1fr)}
+  .pres-steps{grid-template-columns:repeat(2,1fr)}
+  .pres-people{grid-template-columns:repeat(2,1fr)}
+  .pres-cards{grid-template-columns:1fr}
+  .pres-how{grid-template-columns:1fr}
+  .pres-stats{grid-template-columns:1fr}
+  .pres-nav{padding:13px 14px;font-size:17px}
+  .pres-dots{gap:5px;flex-wrap:nowrap}
+  .pres-dots button{width:12px;height:12px;min-height:12px}
+  .pres-top{padding:12px 12px 2px;gap:8px}
+  .pres-top .pres-name{font-size:15px;white-space:nowrap}
+  .pres-top .pres-count{padding:4px 10px;font-size:14px}
+  .pres-icon-btn{width:44px;height:44px}
+  .pres-stage{padding:8px 14px;align-items:flex-start}
+}
+
+/* funny missions */
+.fun-task{text-align:center}
+.fun-emoji{font-size:76px;line-height:1.15;animation:funWiggle 1.1s ease-in-out infinite}
+@keyframes funWiggle{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.08)}}
+.fun-text{font-size:clamp(23px,4.2vw,30px);font-weight:900;line-height:1.5;background:#fff7e8;
+  border:2.5px dashed var(--gold);border-radius:20px;padding:20px 18px;margin:14px 0}
+.timer-num{font-family:"Rubik";font-size:44px;font-weight:900;line-height:1}
+.timer-num.urgent{color:var(--bad)}
+.timer-track{height:16px;background:#f3e7d2;border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.timer-fill{height:100%;width:100%;background:var(--accent2);border-radius:999px;transition:width .1s linear}
+.timer-fill.urgent{background:var(--bad)}
+.fun-hint{color:var(--muted);font-weight:800;font-size:16px;margin:8px 0 16px}
+.fun-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fun-actions button{border:none;border-radius:16px;font-size:21px;font-weight:900;padding:18px 10px;color:#fff}
+.fun-actions .fun-yes{background:var(--good);box-shadow:0 8px 20px rgba(21,128,61,.3)}
+.fun-actions .fun-no{background:#8a6d4f}
+.fun-actions button:disabled{opacity:.55;cursor:default;box-shadow:none}
+.celebrate{font-size:44px;text-align:center;margin-top:16px}
+.celebrate span{display:inline-block;animation:celebratePop .7s ease-in-out infinite}
+.celebrate span:nth-child(2){animation-delay:.12s}
+.celebrate span:nth-child(3){animation-delay:.24s}
+.celebrate span:nth-child(4){animation-delay:.36s}
+.celebrate span:nth-child(5){animation-delay:.48s}
+@keyframes celebratePop{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.18) rotate(-8deg)}}
+@media(max-width:520px){.fun-actions{grid-template-columns:1fr}.fun-emoji{font-size:62px}}
+@media(prefers-reduced-motion:reduce){.fun-emoji,.celebrate span{animation:none}}
+
+/* win */
+.win{text-align:center}
+.win .trophy{font-size:84px;line-height:1.1}
+.win h2{font-size:clamp(30px,6vw,44px)}
+.win .learned{text-align:right;background:#fff7e8;border:2px solid var(--line);border-radius:18px;padding:16px 20px;margin:20px 0;font-size:17px;line-height:1.65}
+.win .learned li{margin-bottom:7px}
+.final-table{width:100%;border-collapse:collapse;font-size:18px;margin:14px 0}
+.final-table td,.final-table th{padding:10px;border-bottom:1.5px solid var(--line);text-align:right}
+.confetti{position:fixed;top:-14px;z-index:80;pointer-events:none;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+footer{text-align:center;color:var(--muted);font-weight:700;margin-top:26px;font-size:15px}
+.credit-names{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.credit-names button{background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 18px;
+  font-weight:900;font-size:17px;color:var(--ink);font-family:inherit;min-height:44px;
+  transition:transform .12s,border-color .12s}
+.credit-names button:hover{border-color:var(--accent2)}
+.credit-names button:active{transform:scale(.96)}
+.credit-names button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.credit-hint{margin-top:8px;font-size:14px;font-weight:700;color:var(--muted)}
+.sheet.creator-sheet,.sheet.culture-sheet{width:calc(100% - 32px);max-width:440px;margin:16px;border-radius:26px}
+.creator-card{text-align:center}
+.creator-icon{width:92px;height:92px;margin:6px auto 10px;border-radius:50%;background:#fff7e8;
+  border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:48px}
+.creator-card .chip{margin:12px 0 6px}
+.creator-text{font-size:19px;line-height:1.65;font-weight:600;margin:8px 0 4px}
+.creator-list{text-align:right;margin:12px 0 4px;padding-inline-start:22px;
+  font-size:17px;line-height:1.55;font-weight:600}
+.creator-list li{margin-bottom:7px}
+.creator-list li::marker{color:var(--accent2);font-weight:900}
+.culture-card{text-align:center}
+.culture-text{font-size:18.5px;line-height:1.7;font-weight:600;text-align:right;margin:12px 0 4px}
+
+/* ================= DESKTOP / PROJECTOR (GitHub Pages, classroom screen) ================= */
+@media(min-width:1025px){
+  .wrap{max-width:1240px;padding:26px 32px 34px}
+
+  /* opening: two columns — title & cultures | team setup */
+  #screen-open{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+    column-gap:44px;align-items:center}
+  #screen-open .hero{padding:6px 0;text-align:center}
+  #screen-open .setup{margin:0;max-width:none;padding:28px 30px}
+  #screen-open footer{grid-column:1/-1;margin-top:20px}
+  .table-visual{width:232px;height:232px}
+  .table-visual .plate{inset:46px;font-size:62px}
+  .table-visual .orbit{width:56px;height:56px;font-size:29px}
+  .hero h1{font-size:clamp(52px,4.6vw,72px)}
+  .hero p{font-size:20px;max-width:600px}
+  .culture-strip{margin-top:24px}
+  .culture-strip button{font-size:16px;padding:9px 18px}
+  .culture-strip button:hover{transform:translateY(-2px)}
+  .setup h2{font-size:25px}
+  .setup .lbl{font-size:18px;margin:20px 0 10px}
+  .seg button{font-size:17.5px;padding:13px 10px}
+  .seg button:hover{border-color:var(--accent2)}
+  .team-row input{font-size:18.5px;padding:13px 16px}
+  .hero-actions{margin-top:28px}
+  .btn{font-size:20px;padding:16px 34px}
+  .btn:hover{filter:brightness(1.07)}
+  .credit-names button:hover{transform:translateY(-2px)}
+
+  /* game: big board + side panel, fits the screen without needless scrolling */
+  .topbar{margin-bottom:16px}
+  .turn-banner{font-size:27px;padding:14px 22px}
+  .icon-btn{font-size:17px;padding:13px 20px}
+  .icon-btn:hover{border-color:var(--accent2)}
+  .game-grid{grid-template-columns:minmax(0,1fr) 372px;gap:22px}
+  .board-card{padding:18px}
+  .board{width:min(100%,calc(100vh - 268px),760px)}
+  .tile .ic{font-size:30px}
+  .tile .nm{font-size:13px}
+  .pawn{font-size:17px}
+  .legend{margin-top:14px}
+  .legend button{font-size:14.5px;min-height:42px;padding:6px 14px}
+  .side{gap:16px;position:sticky;top:20px}
+  .panel{padding:20px}
+  .panel h3{font-size:21px}
+  .dice{width:96px;height:96px}
+  .dice i{width:17px;height:17px}
+  .roll-btn{font-size:23px;padding:20px 12px}
+  .roll-btn:not(:disabled):hover{filter:brightness(1.08)}
+  .status-line{font-size:18px}
+  .score-row .who b{font-size:18.5px}
+  .score-row .pts{font-size:27px}
+  .passport span{width:29px;height:29px;font-size:15.5px}
+
+  /* modals: centered, comfortable width */
+  .sheet{max-width:780px;padding:32px 36px}
+  .sheet.creator-sheet,.sheet.culture-sheet{max-width:500px}
+  .sheet h2{font-size:34px}
+  .sheet .q{font-size:25px}
+  .opts button{font-size:19.5px;padding:16px 20px}
+  .reflection{font-size:19px}
+
+  /* presentation: fills the projector screen, readable from the back row */
+  .pres-slide{width:min(1280px,100%)}
+  .pres-slide h2{font-size:clamp(56px,5.6vw,84px)}
+  .pres-slide p{font-size:clamp(26px,2.6vw,36px);max-width:1040px}
+  .pres-cultures{max-width:1120px;gap:18px}
+  .pres-cultures .pc{padding:24px 10px}
+  .pres-steps{max-width:1200px;gap:16px}
+  .pres-steps .st .tx{font-size:22px}
+  .pres-stats{max-width:1060px}
+  .pres-cards{max-width:1060px}
+  .pres-people{max-width:1160px}
+  .pres-how{max-width:1180px}
+  .pres-slide:has(.pres-how) h2{font-size:clamp(42px,4vw,58px)}
+  .pres-slide:has(.pres-how) .pres-how .how p{font-size:21px}
+  .pres-nav{font-size:24px;padding:17px 38px}
+}
+@media(min-width:1600px){
+  .wrap{max-width:1320px}
+  .game-grid{grid-template-columns:minmax(0,1fr) 400px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ======= OPENING ======= -->
+  <section id="screen-open">
+    <div class="hero">
+      <div class="table-visual" id="tableVisual" aria-hidden="true"><div class="plate">🍽️</div></div>
+      <h1>שולחן אחד<br><span class="hl">המירוץ בין התרבויות</span></h1>
+      <p>שבע תרבויות נפגשות סביב שולחן אחד בישראל. מטילים קובייה, נוחתים בתחנות, עונים על אתגרים, מבצעים משימות מצחיקות, אוספים חותמות בדרכון — ומזמינים את האורח האחרון. יש 89 שאלות ומשימות בהגרלה אקראית בלי חזרות, אז אפשר לשחק כמה סבבים וכל פעם יוצא משהו אחר! מי תהיה הקבוצה המארחת הכי טובה?</p>
+      <div class="culture-strip" id="cultureStrip"></div>
+      <div class="culture-hint">לחצו על תרבות כדי ללמוד עליה 👆</div>
+    </div>
+
+    <div class="setup">
+      <h2>⚙️ מכינים את השולחן</h2>
+      <div class="lbl">כמה קבוצות משחקות?</div>
+      <div class="seg" id="teamCountSeg">
+        <button type="button" data-n="2" aria-pressed="true">2 קבוצות</button>
+        <button type="button" data-n="3" aria-pressed="false">3 קבוצות</button>
+        <button type="button" data-n="4" aria-pressed="false">4 קבוצות</button>
+      </div>
+      <div class="lbl">שמות וצבעים לקבוצות</div>
+      <div id="teamRows"></div>
+      <div class="lbl">אורך המשחק</div>
+      <div class="seg" id="lengthSeg">
+        <button type="button" data-mode="short" aria-pressed="false">⚡ קצר — 6 סיבובים</button>
+        <button type="button" data-mode="medium" aria-pressed="false">🎲 בינוני — 12 סיבובים</button>
+        <button type="button" data-mode="long" aria-pressed="true">🏆 ארוך — 20 סיבובים או 5 חותמות ואתגר גמר</button>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="startBtn">🎲 מתחילים לשחק!</button>
+        <button class="btn btn-teal" id="presBtn">📖 הוראות</button>
+        <button class="btn btn-ghost" id="reflectionBtn">💭 רפלקציה</button>
+      </div>
+    </div>
+    <footer>משחק מקורי למפגש תרבויות · 89 שאלות ומשימות מצחיקות בהגרלה אקראית בלי חזרות · 7 תרבויות · שולחן אחד<br>
+    עבודה של כל חברי הקבוצה יחד – כיתה ט׳2
+    <div class="credit-names">
+      <button type="button" data-creator="avishai">אבישי</button>
+      <button type="button" data-creator="rani">רני</button>
+      <button type="button" data-creator="nitai">ניתאי</button>
+      <button type="button" data-creator="denis">דניס</button>
+    </div>
+    <div class="credit-hint">לחצו על שם כדי לראות מה כל אחד עשה 👆</div></footer>
+  </section>
+
+  <!-- ======= GAME ======= -->
+  <section id="screen-game" class="hidden">
+    <div class="topbar">
+      <div class="turn-banner" id="turnBanner"></div>
+      <button class="icon-btn" id="presBtn2">📖 הוראות</button>
+      <button class="icon-btn" id="resetBtn">↺ משחק חדש</button>
+    </div>
+    <div class="game-grid">
+      <div class="board-card">
+        <div class="board" id="board">
+          <div class="table-center">
+            <div class="big">🍽️</div>
+            <div class="cap">שולחן אחד</div>
+            <div class="sub">כל הדרכים מובילות לאירוח</div>
+          </div>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="side">
+        <div class="panel">
+          <h3>🎲 הקובייה</h3>
+          <div class="dice-row">
+            <div class="dice" id="dice" aria-label="קובייה"></div>
+            <button class="roll-btn" id="rollBtn">הטילו קובייה!</button>
+          </div>
+          <button class="final-btn hidden" id="finalBtn">⭐ אתגר הגמר: האורח האחרון</button>
+          <div class="status-line" id="statusLine"></div>
+        </div>
+        <div class="panel">
+          <h3>🏅 לוח תוצאות ודרכוני חותמות</h3>
+          <div id="scoreboard"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="modalRoot"></div>
+
+<script>
+"use strict";
+/* ================= DATA ================= */
+var CULTURES = {
+  jew:    {name:"יהודית",            icon:"🕎", color:"#2563eb"},
+  arab:   {name:"ערבית־מוסלמית",    icon:"🌙", color:"#0f766e"},
+  christ: {name:"נוצרית",           icon:"🎄", color:"#b91c1c"},
+  druze:  {name:"דרוזית",           icon:"⭐", color:"#7c3aed"},
+  bedouin:{name:"בדואית",           icon:"🐪", color:"#d97706"},
+  eth:    {name:"אתיופית · ביתא ישראל", icon:"☕", color:"#9a3412"},
+  circ:   {name:"צ׳רקסית",          icon:"🏔️", color:"#0891b2"}
+};
+var CULTURE_IDS = Object.keys(CULTURES);
+
+/* 28 tiles: cultures x3 + specials */
+var BOARD = ["jew","arab","bridge","christ","druze","market","bedouin","eth","party","circ",
+             "jew","guest","arab","christ","bridge","druze","bedouin","market","eth","circ",
+             "party","jew","arab","christ","druze","bedouin","eth","circ"];
+var SPECIALS = {
+  bridge:{name:"גשר החברות", icon:"🌉"},
+  market:{name:"שוק החליפין", icon:"🧺"},
+  party: {name:"חגיגה",      icon:"🎉"},
+  guest: {name:"הפתעת אורח", icon:"🚪"}
+};
+
+/* culture challenges: originally 4 per culture; 5 more per culture are added below (9 total) */
+var CHALLENGES = {
+jew:[
+ {type:"mcq", q:"מתי מתחילה השבת?",
+  options:["בשקיעת החמה ביום שישי","בחצות הלילה של יום שישי","בזריחת החמה ביום שבת","בצהריי יום שישי"], answer:0,
+  explain:"השבת מתחילה בשקיעת החמה ביום שישי — מדליקים נרות, עושים קידוש ונחים."},
+ {type:"mcq", q:"מדוע יושבים בסוכה בחג הסוכות?",
+  options:["כדי ליהנות מהצל בקיץ","זכר לסוכות שבהן ישבו בני ישראל במדבר","כי אסור להיכנס הביתה בחג","כדי לארח את השכנים"], answer:1,
+  explain:"יושבים בסוכה זכר לסוכות שבהן ישבו בני ישראל במדבר, ולוקחים גם את ארבעת המינים."},
+ {type:"mcq", title:"מה זה?", q:"באיזה חג מדליקים חנוכייה?",
+  options:["חנוכה","פורים","פסח","סוכות"], answer:0,
+  explain:"בחנוכה מדליקים חנוכייה לזכר נס פך השמן."},
+ {type:"tf", q:"בראש השנה נהוג לאכול תפוח בדבש לאיחול שנה מתוקה.", answer:true,
+  explain:"נכון! תפוח בדבש מסמל את התקווה לשנה טובה ומתוקה."}
+],
+arab:[
+ {type:"mcq", q:"מה עושים בחודש רמדאן?",
+  options:["צמים מהשחר עד שקיעת החמה ושוברים את הצום בארוחת אפטאר","לא אוכלים במשך שבוע שלם","חוגגים רק ביום האחרון של החודש","צמים רק בימי שישי"], answer:0,
+  explain:"ברמדאן צמים מהשחר עד שקיעת החמה, שוברים את הצום בארוחת אפטאר, ובסוף החודש חוגגים את עיד אל־פיטר."},
+ {type:"mcq", q:"מי קורא לתפילה מהמסגד?",
+  options:["האימאם של בית הספר","המואזין","הקאדי","המוכתר"], answer:1,
+  explain:"המואזין קורא לתפילה מהמסגד, ומוסלמים מתפללים חמש פעמים ביום."},
+ {type:"mcq", title:"מה זה?", q:"מהו פאנוס?",
+  options:["פנס שמקשטים בו בתים ורחובות ברמדאן","כלי נגינה מסורתי","מאפה מתוק לעיד אל־פיטר","בגד חגיגי"], answer:0,
+  explain:"הפאנוס הוא פנס צבעוני שמקשטים בו בתים ורחובות בחודש רמדאן."},
+ {type:"tf", q:"בעיד אל־אדחא נהוג לתת צדקה ולחלק בשר לנזקקים.", answer:true,
+  explain:"נכון! בעיד אל־אדחא נהוג לתת צדקה ולחלק בשר לנזקקים."}
+],
+christ:[
+ {type:"mcq", q:"מה חוגגים בחג המולד?",
+  options:["את תחילת השנה החדשה","את לידת ישו","את סוף החורף","את קציר החיטים"], answer:1,
+  explain:"בחג המולד חוגגים את לידת ישו. רוב הכנסיות חוגגות ב־25 בדצמבר, וחלק ב־6–7 בינואר."},
+ {type:"mcq", q:"מה מסמלות ביצים צבועות בחג הפסחא?",
+  options:["את בוא האביב בלבד","מזל טוב לשנה החדשה","חיים חדשים, לזכר תחיית ישו","את סוף הצום"], answer:2,
+  explain:"ביצים צבועות בפסחא מסמלות חיים חדשים, לזכר תחיית ישו."},
+ {type:"mcq", title:"מה זה?", q:"מה מקשטים לקראת חג המולד?",
+  options:["עץ חג המולד","סוכה","חנוכייה","בית שיער"], answer:0,
+  explain:"לקראת חג המולד מקשטים עץ ירוק־עד באורות ובקישוטים."},
+ {type:"tf", q:"כנסיית הקבר בירושלים היא מקום קדוש לנוצרים.", answer:true,
+  explain:"נכון! כנסיית הקבר בירושלים היא מהמקומות הקדושים ביותר לנוצרים."}
+],
+druze:[
+ {type:"mcq", q:"את מי מכבדים בחג הנביא שועייב?",
+  options:["את משה רבנו","את יתרו, חותן משה","את אברהם אבינו","את אליהו הנביא"], answer:1,
+  explain:"בחג הנביא שועייב מכבדים את יתרו, חותן משה. החג נחגג באפריל ליד קברו באזור חיטין."},
+ {type:"mcq", q:"כמה צבעים יש בדגל הדרוזי?",
+  options:["שלושה","ארבעה","חמישה","שבעה"], answer:2,
+  explain:"בדגל הדרוזי חמישה צבעים: ירוק, אדום, צהוב, כחול ולבן."},
+ {type:"mcq", title:"מה זה?", q:"מה מגישים בלאפה דרוזית?",
+  options:["לבנה וזעתר","שוקולד ובננה","גבינה צהובה וקטשופ","חומוס וצ׳יפס"], answer:0,
+  explain:"לאפה דקה עם לבנה וזעתר היא מאכל דרוזי אהוב ומוכר."},
+ {type:"tf", q:"אי אפשר להצטרף לדת הדרוזית מבחוץ.", answer:true,
+  explain:"נכון! הדת הדרוזית היא דת סגורה — אי אפשר להצטרף אליה מבחוץ."}
+],
+bedouin:[
+ {type:"mcq", q:"ממה עשוי בית השיער הבדואי המסורתי?",
+  options:["מבד כותנה עבה","משיער עזים ארוג","מעלי דקל","מצמר כבשים צבוע"], answer:1,
+  explain:"בית השיער עשוי משיער עזים ארוג, והוא התאים לנדידה עם העדרים."},
+ {type:"mcq", q:"מהו השיג (הדיוואן)?",
+  options:["כלי נגינה בדואי","אוהל או מקום האירוח שבו מקבלים אורחים","סוג של קפה","שם של שבט"], answer:1,
+  explain:"השיג/דיוואן הוא אוהל או מקום האירוח שבו מקבלים אורחים בכבוד."},
+ {type:"mcq", title:"מה זה?", q:"למה קוראים לגמל ״ספינת המדבר״?",
+  options:["הוא יכול ללכת הרבה זמן במדבר בלי לשתות, והדבשת שלו מלאה שומן שנותן לו אנרגיה","הוא שוחה טוב בים","הוא נושא סירות על הגב","הוא ישן כל היום ומתעורר בלילה"], answer:0,
+  explain:"הגמל יכול ללכת הרבה זמן במדבר בלי לשתות, והדבשת שלו מלאה שומן שנותן לו אנרגיה."},
+ {type:"tf", q:"קפה בדואי מגישים מר, בספלים קטנים, כחלק מטקס אירוח.", answer:true,
+  explain:"נכון! הקפה הבדואי מוגש מר, בספלים קטנים, כחלק מטקס האירוח."}
+],
+eth:[
+ {type:"mcq", q:"מה מציינים בחג הסיגד?",
+  options:["את קציר הטף","כמיהה לירושלים וחידוש הברית","את תחילת השנה האתיופית","את עליית ביתא ישראל"], answer:1,
+  explain:"בסיגד מציינים כמיהה לירושלים וחידוש הברית. חוגגים ב־29 בחשוון בצום ובתפילה בהובלת הקסים."},
+ {type:"mcq", q:"מהו טקס הבונה?",
+  options:["טקס חתונה אתיופי","ריקוד מסורתי","טקס קפה אתיופי — קולים פולים, מבשלים בג׳בנה ומגישים בשלושה סבבים","ארוחת חג חגיגית"], answer:2,
+  explain:"הבונה הוא טקס קפה אתיופי: קולים פולים, מבשלים בג׳בנה ומגישים בשלושה סבבים."},
+ {type:"mcq", title:"מה זה?", q:"מהי אינג׳רה?",
+  options:["לחם שטוח וחמצמץ מקמח טף, שאוכלים בידיים עם תבשילים","מרק חריף","משקה קפה","עוגת דבש"], answer:0,
+  explain:"אינג׳רה היא לחם שטוח וחמצמץ מקמח טף, שאוכלים בידיים עם תבשילים."},
+ {type:"tf", q:"הסיגד מצוין בירושלים בטיילת ארמון הנציב.", answer:true,
+  explain:"נכון! חגיגת הסיגד המרכזית מתקיימת בטיילת ארמון הנציב בירושלים."}
+],
+circ:[
+ {type:"mcq", q:"אילו שני כפרים צ׳רקסיים יש בישראל?",
+  options:["כפר כמא וריחאניה","פקיעין וג׳וליס","דלית אל־כרמל ועוספיה","רהט ולקיה"], answer:0,
+  explain:"שני הכפרים הצ׳רקסיים בישראל הם כפר כמא וריחאניה."},
+ {type:"mcq", q:"מה מיוחד בריקוד הצ׳רקסי?",
+  options:["רוקדים רק בישיבה","הגברים רוקדים על קצות האצבעות והנשים נעות בגלישה, בלבוש מסורתי","רוקדים עם חרבות בלבד","הריקוד מתקיים רק בחתונות"], answer:1,
+  explain:"בריקוד הצ׳רקסי הגברים רוקדים על קצות האצבעות והנשים נעות בגלישה, בלבוש מסורתי."},
+ {type:"mcq", title:"מה זה?", q:"מהו חלוז׳?",
+  options:["מאפה גבינה מטוגן בצורת חצי סהר","ריקוד מסורתי","כלי נגינה","בגד חג"], answer:0,
+  explain:"חלוז׳ הוא מאפה גבינה צ׳רקסי מטוגן בצורת חצי סהר."},
+ {type:"tf", q:"מקור הצ׳רקסים בהרי הקווקז.", answer:true,
+  explain:"נכון! מקור הצ׳רקסים בהרי הקווקז."}
+]
+};
+
+/* Funny missions, mixed into each culture's deck: originally one per culture,
+   two more per culture are added below (3 total, 21 overall).
+   Laughing WITH the culture, never at it. */
+var FUNNY = {
+jew:    {emoji:"🛖", task:"בנו סוכה בפנטומימה בלי לדבר – הקבוצה צריכה לנחש מה אתם בונים",
+         fact:"בסוכות יושבים בסוכה זכר לסוכות שבהן ישבו בני ישראל במדבר — ונהוג גם להזמין אורחים להתארח בה."},
+arab:   {emoji:"☕", task:"הציגו מארח שמגיש קפה ערבי לאורחים חשובים, עם חיוך הכי גדול שיש, ואמרו בקול שמח: אהלן וסהלן!",
+         fact:"״אהלן וסהלן״ פירושו ברוכים הבאים, והגשת קפה לאורח היא חלק חשוב ומכבד מהאירוח."},
+christ: {emoji:"🎄", task:"קשטו עץ חג מולד דמיוני ענק ב־15 שניות – להגיע עד לצמרת בלי סולם!",
+         fact:"לקראת חג המולד מקשטים עץ ירוק־עד באורות ובקישוטים, מהענפים התחתונים ועד לצמרת."},
+druze:  {emoji:"🫓", task:"גלגלו בצק לאפה דמיוני הכי דק שאפשר, וזרקו אותו באוויר ותפסו – בלי שייפול על הרצפה",
+         fact:"לאפה דרוזית היא דקה מאוד, ומגישים אותה עם לבנה וזעתר."},
+bedouin:{emoji:"🐪", task:"רכבו על גמל דמיוני במדבר חצי דקה – עם הנדנוד והחום, בלי ליפול",
+         fact:"הגמל מכונה ״ספינת המדבר״ כי הוא יכול ללכת זמן רב במדבר בלי לשתות."},
+eth:    {emoji:"🕺", task:"רקדו ריקוד כתפיים אתיופי (אסקסטה) 15 שניות – רק הכתפיים זזות, כל השאר קפוא",
+         fact:"אסקסטה הוא ריקוד אתיופי שבו מזיזים בעיקר את הכתפיים והחזה בקצב המוזיקה."},
+circ:   {emoji:"👣", task:"לכו לאורך החדר על קצות האצבעות כמו רקדן צ׳רקסי, עם גב ישר ופרצוף רציני לגמרי",
+         fact:"בריקוד הצ׳רקסי הגברים רוקדים על קצות האצבעות, בגב ישר ובלבוש מסורתי."}
+};
+
+/* ===== עוד 49 פריטים לסבבים נוספים: לכל תרבות 4 שאלות ידע, נכון/לא נכון אחד ו־2 משימות מצחיקות =====
+   אחרי התוספת: לכל תרבות 9 שאלות + 3 משימות מצחיקות = 12 אתגרים.
+   סך הכול: 84 אתגרי תרבות + 4 ״אורח בא״ + אתגר גמר = 89 פריטי תוכן. */
+CHALLENGES.jew.push(
+ {type:"mcq", q:"מה מדליקים בחנוכה ומוסיפים כל ערב?",
+  options:["נרות בחנוכייה","לפידים ברחוב","כוכבים על עץ","נרות על עוגה"], answer:0,
+  explain:"בחנוכה מדליקים נרות בחנוכייה, וכל ערב מוסיפים עוד נר — עד שמונה נרות בערב האחרון."},
+ {type:"mcq", q:"מה אוכלים בפסח במקום לחם?",
+  options:["פיתה","מצה","חלה","לאפה"], answer:1,
+  explain:"בפסח אוכלים מצה במקום לחם, זכר ליציאת מצרים, כשלבני ישראל לא היה זמן לחכות שהבצק יתפח."},
+ {type:"mcq", q:"איזה ספר קוראים בפורים?",
+  options:["מגילת רות","ההגדה של פסח","מגילת אסתר","ספר תהילים"], answer:2,
+  explain:"בפורים קוראים את מגילת אסתר, שמספרת איך המלכה אסתר הצילה את היהודים בממלכת פרס."},
+ {type:"mcq", q:"מהם ארבעת המינים שלוקחים בסוכות?",
+  options:["אתרוג, לולב, הדס וערבה","תפוח, רימון, תמר וענבים","חיטה, שעורה, זית ותאנה","אתרוג, לולב, שושנה וערבה"], answer:0,
+  explain:"ארבעת המינים הם אתרוג, לולב, הדס וערבה, ומברכים עליהם בסוכות."},
+ {type:"tf", q:"בשבת נהוג לערוך סעודות משפחתיות.", answer:true,
+  explain:"נכון! בשבת נהוג לשבת יחד לסעודות משפחתיות, עם קידוש, חלות ושירים."}
+);
+CHALLENGES.arab.push(
+ {type:"mcq", q:"באיזו שפה כתוב הקוראן?",
+  options:["עברית","ערבית","פרסית","אנגלית"], answer:1,
+  explain:"הקוראן, הספר הקדוש לאסלאם, כתוב בערבית."},
+ {type:"mcq", q:"איך קוראים לארוחה ששוברת את צום רמדאן?",
+  options:["סחור","אפטאר","קידוש","סעודת שבת"], answer:1,
+  explain:"האפטאר היא הארוחה ששוברת את הצום בשקיעת החמה. הסחור היא הארוחה שאוכלים לפני עלות השחר."},
+ {type:"mcq", q:"מהו מסגד?",
+  options:["שוק גדול","בית ספר","מקום תפילה למוסלמים","ארמון של מלך"], answer:2,
+  explain:"מסגד הוא מקום התפילה של המוסלמים, ולפעמים יש בו צריח גבוה שנקרא מינרט."},
+ {type:"mcq", q:"איזה מאכל מתוק עשוי מגבינה וסירופ?",
+  options:["כנאפה","חומוס","פלאפל","טחינה"], answer:0,
+  explain:"כנאפה היא מאפה מתוק מגבינה חמה וסירופ מתוק, עם שערות קדאיף פריכות מלמעלה."},
+ {type:"tf", q:"עיד אל־פיטר חוגגים בסוף חודש רמדאן.", answer:true,
+  explain:"נכון! עיד אל־פיטר הוא החג שמציין את סיום צום רמדאן, עם ארוחות, מתוקים וביקורים אצל המשפחה."}
+);
+CHALLENGES.christ.push(
+ {type:"mcq", q:"באיזו עיר נולד ישו לפי המסורת הנוצרית?",
+  options:["נצרת","ירושלים","בית לחם","יריחו"], answer:2,
+  explain:"לפי המסורת הנוצרית, ישו נולד בבית לחם, ולכן כנסיית המולד נמצאת שם."},
+ {type:"mcq", q:"מה שמים בדרך כלל בראש עץ חג המולד?",
+  options:["כוכב","ביצה צבועה","סביבון","פנס"], answer:0,
+  explain:"בראש עץ חג המולד שמים בדרך כלל כוכב, שמזכיר את הכוכב שהוביל את החכמים אל ישו התינוק."},
+ {type:"mcq", q:"איזה יום בשבוע הוא היום הקדוש לנוצרים?",
+  options:["יום שישי","יום שבת","יום ראשון","יום שני"], answer:2,
+  explain:"יום ראשון הוא היום הקדוש לנוצרים, ובו רבים הולכים לתפילה בכנסייה."},
+ {type:"mcq", q:"מהו הצלב בנצרות?",
+  options:["כלי נגינה","סמל חשוב בנצרות","מאכל חג","בגד מסורתי"], answer:1,
+  explain:"הצלב הוא סמל חשוב ומרכזי בנצרות, ורואים אותו בכנסיות ובתכשיטים."},
+ {type:"tf", q:"העיר נצרת קשורה לבשורה על לידת ישו.", answer:true,
+  explain:"נכון! לפי המסורת, בנצרת התבשרה מרים על לידת ישו, ולכן יש שם את כנסיית הבשורה."}
+);
+CHALLENGES.druze.push(
+ {type:"mcq", q:"באיזה אזור גרים דרוזים רבים בישראל?",
+  options:["בנגב","בצפון ובכרמל","באילת","בעמק יזרעאל בלבד"], answer:1,
+  explain:"דרוזים רבים בישראל גרים בכפרים בצפון ובכרמל, כמו ירכא, דאלית אל־כרמל ועוספיא."},
+ {type:"mcq", q:"איזה כפר דרוזי נמצא בכרמל?",
+  options:["רהט","כפר כמא","דאלית אל־כרמל","נצרת"], answer:2,
+  explain:"דאלית אל־כרמל הוא כפר דרוזי בכרמל, וגם עוספיא השכנה היא כפר דרוזי."},
+ {type:"mcq", q:"מהי לבנה?",
+  options:["גבינה חמצמצה מיוגורט מסונן","מרק ירקות","ממתק דבש","לחם שטוח"], answer:0,
+  explain:"לבנה היא גבינה חמצמצה שמכינים מיוגורט מסונן, וטעימה מאוד בלאפה עם זעתר."},
+ {type:"mcq", q:"מי היה יתרו?",
+  options:["אחיו של משה","חותן משה","בנו של משה","מלך מצרים"], answer:1,
+  explain:"יתרו היה חותן משה — אבא של ציפורה, אשתו של משה. הדרוזים מכבדים אותו כנביא שועייב."},
+ {type:"tf", q:"דרוזים רבים מדברים ערבית.", answer:true,
+  explain:"נכון! דרוזים רבים מדברים ערבית בבית ובכפר, וגם עברית."}
+);
+CHALLENGES.bedouin.push(
+ {type:"mcq", q:"באיזה מדבר גרים בדואים רבים בישראל?",
+  options:["מדבר יהודה","הנגב","הערבה בלבד","מדבר סיני"], answer:1,
+  explain:"בדואים רבים בישראל גרים בנגב, למשל בעיר רהט וביישובים נוספים."},
+ {type:"mcq", q:"מה שותים בטקס האירוח הבדואי?",
+  options:["מיץ תפוזים","שוקו חם","קפה מר","חלב עזים"], answer:2,
+  explain:"בטקס האירוח הבדואי מגישים קפה מר בספלים קטנים, והאורח שותה אותו בכבוד."},
+ {type:"mcq", q:"מה מקשטים ברקמה בדואית צבעונית?",
+  options:["בגדים וכריות","מכוניות","ספרים","חלונות"], answer:0,
+  explain:"ברקמה בדואית צבעונית מקשטים בגדים, כריות ובדים לאוהל, בצבעים כמו אדום ושחור."},
+ {type:"mcq", q:"מהו עדר?",
+  options:["כלי נגינה","קבוצת כבשים או עזים","סוג של אוהל","שם של מדבר"], answer:1,
+  explain:"עדר הוא קבוצת כבשים או עזים שהרועה מוביל למרעה ולמים."},
+ {type:"tf", q:"בעבר בדואים רבים נדדו עם העדרים ממקום למקום.", answer:true,
+  explain:"נכון! בעבר בדואים רבים נדדו עם העדרים ממקום למקום, בחיפוש אחרי מרעה ומים."}
+);
+CHALLENGES.eth.push(
+ {type:"mcq", q:"באיזו שפה מדברים רבים מיוצאי אתיופיה?",
+  options:["ערבית","אמהרית","צרפתית","רוסית"], answer:1,
+  explain:"רבים מיוצאי אתיופיה מדברים אמהרית, השפה הרשמית של אתיופיה."},
+ {type:"mcq", q:"מה שותים בטקס הבונה?",
+  options:["תה","מיץ","קפה","חלב"], answer:2,
+  explain:"בטקס הבונה שותים קפה שמבשלים לאט בג׳בנה, ומגישים אותו לאורחים בשלושה סבבים."},
+ {type:"mcq", q:"באיזה חודש עברי חוגגים את חג הסיגד?",
+  options:["תשרי","ניסן","אדר","חשוון"], answer:3,
+  explain:"את הסיגד חוגגים ב־29 בחשוון, בצום ובתפילה, כביטוי לכמיהה לירושלים."},
+ {type:"mcq", q:"מי הם הקסים?",
+  options:["המנהיגים הדתיים של ביתא ישראל","טבחי החג","רקדני הטקס","מלכי אתיופיה"], answer:0,
+  explain:"הקסים הם המנהיגים הדתיים של ביתא ישראל, והם מובילים את התפילות והחגים."},
+ {type:"tf", q:"אינג׳רה עשויה מקמח טף.", answer:true,
+  explain:"נכון! אינג׳רה עשויה מקמח טף, דגן קטן שגדל באתיופיה."}
+);
+CHALLENGES.circ.push(
+ {type:"mcq", q:"מהי השפה המסורתית של הצ׳רקסים?",
+  options:["ערבית","אדיגית","עברית","רוסית"], answer:1,
+  explain:"השפה המסורתית של הצ׳רקסים היא אדיגית, והיא נשמרת בכפרים הצ׳רקסיים בישראל."},
+ {type:"mcq", q:"איזה כפר צ׳רקסי נמצא ליד כפר תבור?",
+  options:["ריחאניה","דאלית אל־כרמל","כפר כמא","רהט"], answer:2,
+  explain:"כפר כמא הוא הכפר הצ׳רקסי שליד כפר תבור, בגליל התחתון."},
+ {type:"mcq", q:"מה לובש רקדן צ׳רקסי מסורתי?",
+  options:["צ׳רקסקה — מעיל ארוך מסורתי","חליפת ספורט","גלימה לבנה","סרבל עבודה"], answer:0,
+  explain:"רקדן צ׳רקסי לובש צ׳רקסקה, מעיל ארוך מסורתי, ורוקד על קצות האצבעות."},
+ {type:"mcq", q:"איזו גבינה צ׳רקסית מפורסמת?",
+  options:["לבנה","גבינה צ׳רקסית מעושנת","מוצרלה","גבינה צהובה"], answer:1,
+  explain:"הגבינה הצ׳רקסית המעושנת מפורסמת בטעם המעושן שלה, והיא טעימה במיוחד במאפים."},
+ {type:"tf", q:"ריחאניה הוא כפר צ׳רקסי בגליל.", answer:true,
+  explain:"נכון! ריחאניה הוא כפר צ׳רקסי בגליל העליון, ליד הגבול עם לבנון."}
+);
+
+var FUNNY_EXTRA = {
+jew:[
+ {emoji:"🌀", task:"סובבו כמו סביבון 5 שניות בלי ליפול – ובלי להיתקל בשולחן",
+  fact:"בחנוכה משחקים בסביבון, ועליו האותיות נ, ג, ה, פ — נס גדול היה פה."},
+ {emoji:"🍯", task:"הציגו אכילת תפוח בדבש עם הפרצוף הכי דביק שיש",
+  fact:"בראש השנה אוכלים תפוח בדבש כדי לאחל שנה טובה ומתוקה."}
+],
+arab:[
+ {emoji:"🫗", task:"הציגו מזיגת קפה מגובה רב בלי לשפוך טיפה – ביד יציבה של מארח מנוסה",
+  fact:"מזיגת קפה לאורחים היא חלק חשוב מהאירוח, ומוזגים בזהירות ובכבוד."},
+ {emoji:"🙇", task:"ברכו את כולם בקול שמח ״סלאם עליכום״ עם קידה גדולה של מארח שמח",
+  fact:"״סלאם עליכום״ היא ברכה בערבית שפירושה ״שלום עליכם״."}
+],
+christ:[
+ {emoji:"🔔", task:"צלצלו כמו פעמוני כנסייה עם כל הגוף – דינג־דונג, דינג־דונג!",
+  fact:"בכנסיות רבות יש פעמונים שמצלצלים לפני התפילה ובחגים."},
+ {emoji:"🚪", task:"הציגו סחיבת עץ חג מולד ענק דרך דלת צרה – בלי לשבור אף ענף",
+  fact:"לקראת חג המולד מכניסים הביתה עץ ירוק־עד ומקשטים אותו באורות ובקישוטים."}
+],
+druze:[
+ {emoji:"🫓", task:"הציגו הגשת לאפה ענקית לשולחן בלי שתיפול – היא גדולה כמעט כמוכם!",
+  fact:"לאפה דרוזית היא דקה וגדולה, ומגישים אותה עם לבנה וזעתר."},
+ {emoji:"☕", task:"לכו לאורך החדר עם מגש קפה דמיוני מלא, בלי לשפוך טיפה",
+  fact:"הגשת קפה לאורחים היא חלק חשוב מהאירוח הדרוזי, כמו בכל התרבויות סביב השולחן."}
+],
+bedouin:[
+ {emoji:"🐐", task:"הציגו חליבת עז דמיונית בלי שהיא בורחת – היא מהירה!",
+  fact:"העזים והכבשים נותנות חלב, צמר ובשר, ולכן העדר חשוב מאוד לבדואים."},
+ {emoji:"⛺", task:"בנו אוהל דמיוני באמצע רוח חזקה – היזהרו, הרוח מעיפה את הבד!",
+  fact:"בית השיער הבדואי עשוי משיער עזים ארוג, ואפשר לפרק אותו ולהקים מחדש במקום אחר."}
+],
+eth:[
+ {emoji:"☕", task:"הציגו קליית פולי קפה והרחת הריח בעיניים עצומות, עם פרצוף מאושר",
+  fact:"בטקס הבונה קולים את פולי הקפה מול האורחים, והריח ממלא את הבית."},
+ {emoji:"🫓", task:"אכלו אינג׳רה דמיונית ביד אחת בלי ללכלך את החולצה",
+  fact:"אינג׳רה אוכלים בידיים: קורעים חתיכה ועוטפים בה תבשיל."}
+],
+circ:[
+ {emoji:"🕺", task:"רקדו ריקוד צ׳רקסי עם ידיים מאחורי הגב ופרצוף רציני לגמרי",
+  fact:"בריקוד הצ׳רקסי הגברים רוקדים על קצות האצבעות בגב ישר, והנשים נעות בגלישה."},
+ {emoji:"🐎", task:"הציגו רכיבה על סוס דמיוני בהרי הקווקז – בלי ליפול מההר",
+  fact:"מקור הצ׳רקסים בהרי הקווקז, והסוס היה חשוב מאוד בחיים שם."}
+]
+};
+Object.keys(FUNNY).forEach(function(id){ FUNNY[id]=[FUNNY[id]].concat(FUNNY_EXTRA[id]); });
+
+/* matching pairs (all from the facts above) */
+var MATCH_PAIRS = [
+ ["סיגד","כמיהה לירושלים וחידוש הברית"],
+ ["מואזין","קורא לתפילה מהמסגד"],
+ ["שיג / דיוואן","מקום האירוח הבדואי"],
+ ["חלוז׳","מאפה גבינה צ׳רקסי"],
+ ["פאנוס","פנס רמדאן צבעוני"],
+ ["ארבעת המינים","לוקחים אותם בסוכות"],
+ ["בונה","טקס קפה אתיופי בשלושה סבבים"],
+ ["ביצים צבועות","חיים חדשים בפסחא"],
+ ["בית שיער","משיער עזים ארוג"],
+ ["הנביא שועייב","יתרו, חותן משה"]
+];
+
+/* 4 "guest arrives" respect challenges */
+var GUEST = [
+ {type:"mcq", q:"חבר צם ברמדאן, ובאתם לאכול לידו. מה הכי מכבד?",
+  options:["לאכול כרגיל — זו בעיה שלו","לשאול אם מפריע לו, ולהימנע מלאכול מולו אם כן","להציע לו לטעום כדי שלא ירגיש בחוץ","להסתיר את האוכל ולא להגיד כלום"], answer:1,
+  explain:"מכבדים את הצום: שואלים אם מפריע, ואם כן — לא אוכלים מולו."},
+ {type:"mcq", q:"הוזמנתם לארוחה בשבת אצל משפחה שומרת שבת. מה מכבד?",
+  options:["להגיע באמצע הארוחה עם טלפון מצלצל","להגיע לפני כניסת השבת ולכבד את מנהגי הבית","להביא אוכל מהבית בלי לשאול","לבקש שידליקו טלוויזיה בשבילכם"], answer:1,
+  explain:"מגיעים לפני כניסת השבת ומכבדים את מנהגי הבית המארח."},
+ {type:"mcq", q:"אורח לא מכיר מאכל שהוגש לשולחן. מה עושים?",
+  options:["לוחצים עליו לטעום — חייבים לנסות","צוחקים עליו שהוא לא מכיר","מסבירים בסבלנות, בלי ללחוץ עליו לטעום","לא מגישים לו יותר כלום"], answer:2,
+  explain:"מסבירים בסבלנות מה המאכל, ונותנים לאורח להחליט בעצמו אם לטעום."},
+ {type:"mcq", q:"שמעתם ברכה בשפה שלא הבנתם. מה הכי מכבד?",
+  options:["לצחוק כי זה נשמע מצחיק","להתעלם ולהמשיך לדבר","לשאול בנימוס מה פירוש הברכה","לחזור עליה בקול כדי להצחיק"], answer:2,
+  explain:"שואלים בנימוס מה פירוש הברכה — ככה לומדים ומכבדים."}
+];
+
+var FINAL = {type:"mcq", q:"מה המשותף למנהגי האירוח בכל התרבויות במשחק?",
+ options:["כולם מגישים בדיוק אותו אוכל","קבלת האורח בכבוד, אוכל ושתייה, ורצון שהאורח ירגיש בבית","האורח תמיד מביא את האוכל בעצמו","אסור לדבר בזמן הארוחה"], answer:1,
+ explain:"בכל התרבויות מקבלים את האורח בכבוד, מגישים אוכל ושתייה, ורוצים שהאורח ירגיש בבית. זה הלב של שולחן אחד!"};
+
+/* ================= STATE ================= */
+var TEAM_COLORS = ["#e11d48","#2563eb","#059669","#d97706","#7c3aed","#0891b2"];
+var TEAM_NAMES  = ["קבוצת השמש ☀️","קבוצת הים 🌊","קבוצת ההר ⛰️","קבוצת המדבר 🏜️"];
+var setup = {count:2, mode:"long",
+  names:TEAM_NAMES.slice(), colors:TEAM_COLORS.slice(0,4)};
+var G = null; /* game state */
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function beep(freq,dur){try{var ctx=beep.ctx||(beep.ctx=new (window.AudioContext||window.webkitAudioContext)());
+  var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq;o.type="sine";
+  g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+(dur||.18));
+  o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+(dur||.18));}catch(e){}}
+
+/* ================= OPENING ================= */
+(function buildOpening(){
+  var vis=$("tableVisual");
+  CULTURE_IDS.forEach(function(id,i){
+    var a=(i/CULTURE_IDS.length)*Math.PI*2-Math.PI/2;
+    var d=document.createElement("div");d.className="orbit";
+    d.style.left=(50+Math.cos(a)*46)+"%";d.style.top=(50+Math.sin(a)*46)+"%";
+    d.style.background=CULTURES[id].color;d.textContent=CULTURES[id].icon;
+    d.title=CULTURES[id].name;vis.appendChild(d);
+  });
+  $("cultureStrip").innerHTML=CULTURE_IDS.map(function(id){
+    return '<button type="button" data-culture="'+id+'">'+CULTURES[id].icon+" "+esc(CULTURES[id].name)+"</button>";}).join("");
+  bindCultureButtons($("cultureStrip"));
+  renderTeamRows();
+  $("teamCountSeg").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    setup.count=+b.dataset.n;
+    Array.prototype.forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+    renderTeamRows();
+  });
+  $("lengthSeg").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    setup.mode=b.dataset.mode;
+    Array.prototype.forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+  });
+  $("startBtn").addEventListener("click",startGame);
+  $("presBtn").addEventListener("click",showPresentation);
+  $("presBtn2").addEventListener("click",showPresentation);
+  $("reflectionBtn").addEventListener("click",showReflection);
+  Array.prototype.forEach.call(document.querySelectorAll(".credit-names button"),function(btn){
+    btn.addEventListener("click",function(){showCreator(btn.dataset.creator);});
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&document.querySelector(".creator-card,.culture-card,.reflection"))closeModal();
+  });
+  $("resetBtn").addEventListener("click",function(){
+    closeModal();$("screen-game").classList.add("hidden");$("screen-open").classList.remove("hidden");
+    window.scrollTo(0,0);
+  });
+  $("rollBtn").addEventListener("click",rollDice);
+  $("finalBtn").addEventListener("click",function(){ if(G&&!G.busy) openFinal(); });
+})();
+
+function renderTeamRows(){
+  var html="";
+  for(var i=0;i<setup.count;i++){
+    html+='<div class="team-row"><div class="pawn-dot" style="background:'+setup.colors[i]+'">'+(i+1)+'</div>'
+      +'<input data-team="'+i+'" value="'+esc(setup.names[i])+'" maxlength="24" aria-label="שם קבוצה '+(i+1)+'">'
+      +'<div class="swatches" data-team="'+i+'">'
+      +TEAM_COLORS.map(function(c){return '<button type="button" data-color="'+c+'" aria-label="צבע" aria-pressed="'+(setup.colors[i]===c)+'" style="background:'+c+'"></button>';}).join("")
+      +'</div></div>';
+  }
+  $("teamRows").innerHTML=html;
+  Array.prototype.forEach.call($("teamRows").querySelectorAll("input"),function(inp){
+    inp.addEventListener("input",function(){setup.names[+inp.dataset.team]=inp.value;});
+  });
+  Array.prototype.forEach.call($("teamRows").querySelectorAll(".swatches"),function(sw){
+    sw.addEventListener("click",function(e){
+      var b=e.target.closest("button");if(!b)return;
+      setup.colors[+sw.dataset.team]=b.dataset.color;renderTeamRows();
+    });
+  });
+}
+
+/* ================= GAME SETUP ================= */
+function startGame(){
+  var teams=[];
+  for(var i=0;i<setup.count;i++){
+    teams.push({name:(setup.names[i]||"").trim()||("קבוצה "+(i+1)),color:setup.colors[i],
+      pos:-1,score:0,stamps:{},dup:0,turns:0,finalTried:false});
+  }
+  var decks={};CULTURE_IDS.forEach(function(id){decks[id]=shuffle(cultureDeckItems(id));});
+  G={teams:teams,current:0,mode:setup.mode,round:1,busy:false,decks:decks,
+     guestDeck:shuffle([0,1,2,3]),matchDeck:shuffle(MATCH_PAIRS.map(function(_,i){return i;})),
+     cultureChallenges:0,learned:[],extraTurn:false,over:false};
+  $("screen-open").classList.add("hidden");
+  $("screen-game").classList.remove("hidden");
+  buildBoard();drawDice(6);renderAll();
+  setStatus("ברוכים הבאים לשולחן! "+esc(G.teams[0].name)+" מתחילה — הטילו את הקובייה 🎲");
+  window.scrollTo(0,0);
+}
+
+function tilePos(i){
+  var a=(i/BOARD.length)*Math.PI*2-Math.PI/2;
+  return {x:50+Math.cos(a)*43.5, y:50+Math.sin(a)*43.5};
+}
+function buildBoard(){
+  var board=$("board");
+  Array.prototype.slice.call(board.querySelectorAll(".tile,.pawn")).forEach(function(el){el.remove();});
+  BOARD.forEach(function(t,i){
+    var p=tilePos(i),d=document.createElement("div");
+    if(CULTURES[t]){d.className="tile";d.style.background=CULTURES[t].color;
+      d.innerHTML='<span class="ic">'+CULTURES[t].icon+'</span><span class="nm">'+esc(CULTURES[t].name.split(" ·")[0])+'</span>';}
+    else{d.className="tile special";
+      d.innerHTML='<span class="ic">'+SPECIALS[t].icon+'</span><span class="nm">'+esc(SPECIALS[t].name)+'</span>';}
+    d.style.left=p.x+"%";d.style.top=p.y+"%";d.dataset.idx=i;
+    board.appendChild(d);
+  });
+  G.teams.forEach(function(team,i){
+    var d=document.createElement("div");d.className="pawn";d.id="pawn"+i;
+    d.style.background=team.color;d.textContent=i+1;d.title=team.name;
+    board.appendChild(d);
+  });
+  $("legend").innerHTML=CULTURE_IDS.map(function(id){
+    return '<button type="button" data-culture="'+id+'" title="לחצו כדי ללמוד על התרבות">'+CULTURES[id].icon+" "+esc(CULTURES[id].name)+"</button>";}).join("")
+    +Object.keys(SPECIALS).map(function(k){return "<span>"+SPECIALS[k].icon+" "+esc(SPECIALS[k].name)+"</span>";}).join("");
+  bindCultureButtons($("legend"));
+  placePawns();
+}
+function placePawns(){
+  if(!G)return;
+  var offsets=[[-3.4,-3.4],[3.4,-3.4],[-3.4,3.4],[3.4,3.4]];
+  var startOffsets=[[-7,-8],[7,-8],[-7,8],[7,8]];
+  G.teams.forEach(function(team,i){
+    var el=$("pawn"+i);if(!el)return;
+    var base = team.pos<0 ? {x:50,y:50} : tilePos(team.pos);
+    var sharing = G.teams.filter(function(t){return t.pos===team.pos;}).length>1;
+    var o = team.pos<0?startOffsets[i]:(sharing?offsets[i]:[0,0]);
+    el.style.left=(base.x+o[0])+"%";el.style.top=(base.y+o[1])+"%";
+    el.classList.toggle("active",i===G.current&&!G.over);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".tile"),function(t){
+    t.classList.toggle("landed",+t.dataset.idx===G.teams[G.current].pos);
+  });
+}
+function renderAll(){
+  if(!G)return;
+  var team=G.teams[G.current];
+  var roundLimit={short:6,medium:12,long:20}[G.mode]||20;
+  var modeTxt = "סיבוב "+Math.min(G.round,roundLimit)+" מתוך "+roundLimit
+    +(G.mode==="long" ? " · או 5 חותמות ואתגר גמר" : "");
+  $("turnBanner").innerHTML='<span class="dot" style="background:'+team.color+'"></span>התור של '+esc(team.name)
+    +"<small>"+modeTxt+" · חותמות: "+stampCount(team)+"/7</small>";
+  $("scoreboard").innerHTML=G.teams.map(function(t,i){
+    var passport=CULTURE_IDS.map(function(id){
+      var got=!!t.stamps[id];
+      return '<span class="'+(got?"got":"")+'" title="'+esc(CULTURES[id].name)+(got?" — יש חותמת":"")+'"'
+        +(got?' style="background:'+CULTURES[id].color+'"':"")+">"+CULTURES[id].icon+"</span>";
+    }).join("");
+    return '<div class="score-row'+(i===G.current?" current":"")+'">'
+      +'<div class="dot" style="background:'+t.color+'"></div>'
+      +'<div class="who"><b>'+esc(t.name)+'</b><div class="passport">'+passport+"</div>"
+      +(t.dup?'<div class="dup-note">חותמות כפולות להחלפה: '+t.dup+" 🧺</div>":"")
+      +'</div><div class="pts">'+t.score+"<small>נקודות</small></div></div>";
+  }).join("");
+  var canFinal = !G.over && G.mode==="long" && stampCount(team)>=5;
+  $("finalBtn").classList.toggle("hidden",!canFinal);
+  $("rollBtn").disabled = G.busy||G.over;
+  placePawns();
+}
+function stampCount(team){return Object.keys(team.stamps).length;}
+function setStatus(html){$("statusLine").innerHTML=html;}
+
+/* ================= DICE & MOVE ================= */
+var PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function drawDice(n){
+  var html="";for(var i=0;i<9;i++)html+='<i class="'+(PIPS[n].indexOf(i)>=0?"on":"")+'"></i>';
+  $("dice").innerHTML=html;$("dice").setAttribute("aria-label","קובייה: "+n);
+}
+function rollDice(){
+  if(!G||G.busy||G.over)return;
+  G.busy=true;renderAll();
+  var dice=$("dice");dice.classList.add("rolling");beep(520,.08);
+  var ticks=0;
+  var iv=setInterval(function(){
+    drawDice(1+Math.floor(Math.random()*6));ticks++;
+    if(ticks>=9){
+      clearInterval(iv);dice.classList.remove("rolling");
+      var roll=1+Math.floor(Math.random()*6);drawDice(roll);beep(740,.12);
+      setStatus("יצא <b>"+roll+"</b>! "+esc(G.teams[G.current].name)+" מתקדמת…");
+      movePawn(roll);
+    }
+  },70);
+}
+function movePawn(steps){
+  var team=G.teams[G.current];
+  if(steps===0){setTimeout(land,420);return;}
+  team.pos=(team.pos+1)%BOARD.length;
+  placePawns();beep(440,.05);
+  setTimeout(function(){movePawn(steps-1);},360);
+}
+function land(){
+  var team=G.teams[G.current],tile=BOARD[team.pos];
+  renderAll();
+  if(CULTURES[tile]){
+    setStatus("נחתתם בתחנת "+CULTURES[tile].icon+" <b>"+esc(CULTURES[tile].name)+"</b>!");
+    setTimeout(function(){openCultureChallenge(tile);},650);
+  }else if(tile==="bridge"){ setTimeout(openBridge,650); }
+  else if(tile==="market"){ setTimeout(openMarket,650); }
+  else if(tile==="party"){ setTimeout(openParty,650); }
+  else if(tile==="guest"){ setTimeout(openGuest,650); }
+}
+
+/* ================= MODAL HELPERS ================= */
+function openModal(html,sheetClass){
+  $("modalRoot").innerHTML='<div class="overlay" role="dialog" aria-modal="true"><div class="sheet'+(sheetClass?" "+sheetClass:"")+'">'+html+"</div></div>";
+  var first=$("modalRoot").querySelector("button");if(first)first.focus();
+}
+function closeModal(){
+  $("modalRoot").innerHTML="";
+}
+function chipHtml(text,color){return '<span class="chip" style="background:'+color+'">'+text+"</span>";}
+function feedbackHtml(ok,explain,reward,title){
+  return '<div class="feedback '+(ok?"good":"bad")+'"><b>'+(title||(ok?"🎉 נכון!":"💡 לא בדיוק…"))+"</b>"
+    +(reward?" "+reward:"")+"<br><b>למדנו ש…</b> "+esc(explain)+"</div>"
+    +'<button class="continue-btn" id="continueBtn">ממשיכים ➜</button>';
+}
+function wireContinue(fn){
+  $("continueBtn").addEventListener("click",function(){closeModal();fn();});
+}
+
+/* ================= CHALLENGES ================= */
+function nextFromDeck(deck,size){
+  if(!deck.length){for(var i=0;i<size;i++)deck.push(i);deck.splice.apply(deck,[0,deck.length].concat(shuffle(deck)));}
+  return deck.pop();
+}
+/* One shuffled deck per culture: every question and funny mission is drawn
+   without repeating until the whole deck runs out, then it is reshuffled. */
+function cultureDeckItems(cultureId){
+  var items=[],i;
+  for(i=0;i<CHALLENGES[cultureId].length;i++)items.push("q"+i);
+  for(i=0;i<FUNNY[cultureId].length;i++)items.push("f"+i);
+  return items;
+}
+function openCultureChallenge(cultureId){
+  G.cultureChallenges++;
+  /* every 4th culture challenge is a matching round, for variety */
+  if(G.cultureChallenges%4===0){openMatching(cultureId);return;}
+  if(!G.decks[cultureId].length)G.decks[cultureId]=shuffle(cultureDeckItems(cultureId));
+  var code=G.decks[cultureId].pop(),idx=+code.slice(1);
+  if(code.charAt(0)==="f"){openFunny(cultureId,idx);return;}
+  openChallenge(CHALLENGES[cultureId][idx],cultureId);
+}
+function openGuest(){
+  var idx=nextFromDeck(G.guestDeck,4);
+  openChallenge(GUEST[idx],null);
+}
+function openFinal(){
+  G.busy=true;renderAll();
+  openChallenge(FINAL,"final");
+}
+
+function openChallenge(ch,cultureId){
+  var team=G.teams[G.current];
+  var head,chip;
+  if(cultureId==="final"){chip=chipHtml("⭐ אתגר הגמר — האורח האחרון","#b45309");head="האורח האחרון הגיע!";}
+  else if(cultureId){chip=chipHtml(CULTURES[cultureId].icon+" תחנת "+esc(CULTURES[cultureId].name),CULTURES[cultureId].color);
+    head=ch.title||{mcq:"שאלת ידע",tf:"נכון או לא נכון?"}[ch.type];}
+  else{chip=chipHtml("🚪 הפתעת אורח — אתגר אירוח","#b45309");head="אורח בא! מה מכבד?";}
+
+  var body="";
+  if(ch.type==="mcq"){
+    var order=shuffle(ch.options.map(function(_,i){return i;}));
+    body='<div class="q">'+esc(ch.q)+'</div><div class="opts">'
+      +order.map(function(oi){return '<button type="button" data-oi="'+oi+'">'+esc(ch.options[oi])+"</button>";}).join("")
+      +"</div><div id='fb'></div>";
+    openModal(chip+"<h2>"+head+"</h2><p style='font-weight:800;color:var(--muted);margin:4px 0 0'>"+esc(team.name)+", זה האתגר שלכם:</p>"+body);
+    Array.prototype.forEach.call(document.querySelectorAll(".opts button"),function(btn){
+      btn.addEventListener("click",function(){
+        var ok=+btn.dataset.oi===ch.answer;
+        Array.prototype.forEach.call(document.querySelectorAll(".opts button"),function(b){
+          b.disabled=true;
+          if(+b.dataset.oi===ch.answer)b.classList.add("correct");
+          else if(b===btn)b.classList.add("wrong");
+        });
+        resolveChallenge(ok,ch,cultureId);
+      });
+    });
+  }
+  else if(ch.type==="tf"){
+    body='<div class="q">״'+esc(ch.q)+'״</div><div class="opts" style="grid-template-columns:1fr 1fr;display:grid">'
+      +'<button type="button" data-v="true" style="text-align:center;font-size:22px">✅ נכון</button>'
+      +'<button type="button" data-v="false" style="text-align:center;font-size:22px">❌ לא נכון</button>'
+      +"</div><div id='fb'></div>";
+    openModal(chip+"<h2>"+head+"</h2><p style='font-weight:800;color:var(--muted);margin:4px 0 0'>"+esc(team.name)+", זה האתגר שלכם:</p>"+body);
+    Array.prototype.forEach.call(document.querySelectorAll(".opts button"),function(btn){
+      btn.addEventListener("click",function(){
+        var ok=(btn.dataset.v==="true")===ch.answer;
+        Array.prototype.forEach.call(document.querySelectorAll(".opts button"),function(b){
+          b.disabled=true;
+          if((b.dataset.v==="true")===ch.answer)b.classList.add("correct");
+          else if(b===btn)b.classList.add("wrong");
+        });
+        resolveChallenge(ok,ch,cultureId);
+      });
+    });
+  }
+}
+
+function openMatching(cultureId){
+  var team=G.teams[G.current];
+  var picks=[];
+  while(picks.length<3){
+    if(!G.matchDeck.length){
+      G.matchDeck=shuffle(MATCH_PAIRS.map(function(_,i){return i;})
+        .filter(function(i){return picks.indexOf(i)<0;}));
+    }
+    picks.push(G.matchDeck.pop());
+  }
+  var terms=picks.map(function(i){return {pair:i,text:MATCH_PAIRS[i][0]};});
+  var defs=shuffle(picks.map(function(i){return {pair:i,text:MATCH_PAIRS[i][1]};}));
+  var mistakes=0,matched=0,selected=null;
+  var body='<p class="q">התאימו כל מושג להסבר שלו: לחצו על מושג, ואז על ההסבר המתאים. טעות אחת מותרת — בשנייה האתגר נגמר!</p>'
+    +'<div class="match-grid"><div><h4>מושגים</h4><div class="col" id="matchTerms">'
+    +terms.map(function(t){return '<button type="button" data-pair="'+t.pair+'">'+esc(t.text)+"</button>";}).join("")
+    +'</div></div><div><h4>הסברים</h4><div class="col" id="matchDefs">'
+    +defs.map(function(d){return '<button type="button" data-pair="'+d.pair+'">'+esc(d.text)+"</button>";}).join("")
+    +"</div></div></div><div id='fb'></div>";
+  openModal(chipHtml(CULTURES[cultureId].icon+" תחנת "+esc(CULTURES[cultureId].name),CULTURES[cultureId].color)
+    +"<h2>🧩 אתגר התאמה</h2><p style='font-weight:800;color:var(--muted);margin:4px 0 0'>"+esc(team.name)+", זה האתגר שלכם:</p>"+body);
+
+  function lockAll(){Array.prototype.forEach.call(document.querySelectorAll(".match-grid button"),function(b){b.disabled=true;});}
+  Array.prototype.forEach.call($("matchTerms").children,function(btn){
+    btn.addEventListener("click",function(){
+      if(btn.classList.contains("done"))return;
+      Array.prototype.forEach.call($("matchTerms").children,function(b){b.classList.remove("sel");});
+      btn.classList.add("sel");selected=btn;
+    });
+  });
+  Array.prototype.forEach.call($("matchDefs").children,function(btn){
+    btn.addEventListener("click",function(){
+      if(!selected||btn.classList.contains("done"))return;
+      if(btn.dataset.pair===selected.dataset.pair){
+        btn.classList.add("done");selected.classList.add("done");selected.classList.remove("sel");
+        btn.disabled=true;selected.disabled=true;selected=null;matched++;beep(880,.1);
+        if(matched===3){lockAll();
+          resolveChallenge(true,{explain:"התאמתם את כל המושגים! כל מושג שייך לתרבות אחרת סביב השולחן."},cultureId);}
+      }else{
+        mistakes++;btn.classList.add("shake");beep(220,.15);
+        setTimeout(function(){btn.classList.remove("shake");},380);
+        if(mistakes>=2){lockAll();
+          resolveChallenge(false,{explain:"המושגים וההסברים הנכונים מסומנים בירוק בסוף — שווה לזכור אותם לפעם הבאה!"},cultureId);}
+        else setStatus("");
+      }
+    });
+  });
+}
+
+function resolveChallenge(ok,ch,cultureId){
+  var team=G.teams[G.current],reward="";
+  if(cultureId==="final"){
+    if(ok){beep(1046,.3);
+      $("fb").innerHTML=feedbackHtml(true,ch.explain,"<b>"+esc(team.name)+" הזמינה את האורח האחרון!</b>");
+      wireContinue(function(){endGame(G.current,"final");});
+    }else{beep(300,.2);
+      $("fb").innerHTML=feedbackHtml(false,ch.explain,"האורח האחרון יחכה — אפשר לנסות שוב בתור הבא שלכם עם כפתור ⭐ אתגר הגמר.");
+      wireContinue(function(){endTurn();});
+    }
+    return;
+  }
+  if(ok){
+    beep(880,.18);
+    if(cultureId){
+      reward=awardStamp(team,cultureId);
+    }else{
+      team.score+=10;reward="קיבלתם 10 נקודות על אירוח מכבד! 🚪";
+    }
+    if(G.learned.indexOf(ch.explain)<0)G.learned.push(ch.explain);
+  }else beep(300,.2);
+  renderAll();
+  $("fb").innerHTML=feedbackHtml(ok,ch.explain,reward);
+  wireContinue(function(){
+    if(G.mode==="long"&&stampCount(team)>=5&&!team.finalTried){
+      team.finalTried=true;
+      setStatus("⭐ ל"+esc(team.name)+" יש 5 חותמות! הגיע זמן אתגר הגמר…");
+      setTimeout(openFinal,500);
+    }else endTurn();
+  });
+}
+
+/* ================= FUNNY MISSIONS ================= */
+function awardStamp(team,cultureId){
+  if(!team.stamps[cultureId]){
+    team.stamps[cultureId]=true;team.score+=10;
+    return "קיבלתם את חותמת "+CULTURES[cultureId].icon+" <b>"+esc(CULTURES[cultureId].name)+"</b> ו־10 נקודות!";
+  }
+  team.dup++;team.score+=5;
+  return "זו חותמת כפולה — קיבלתם 5 נקודות, ואפשר להחליף אותה בשוק החליפין 🧺";
+}
+function openFunny(cultureId,funIdx){
+  var team=G.teams[G.current],fun=FUNNY[cultureId][funIdx||0];
+  openModal('<div class="fun-task">'
+    +chipHtml("😂 משימה מצחיקה · תחנת "+esc(CULTURES[cultureId].name),CULTURES[cultureId].color)
+    +"<h2>"+esc(team.name)+", קדימה, להצחיק את כולם!</h2>"
+    +'<div class="fun-emoji" aria-hidden="true">'+fun.emoji+"</div>"
+    +'<div class="fun-text">'+esc(fun.task)+"</div>"
+    +'<div class="timer-num" id="funTimer">30</div>'
+    +'<div class="timer-track"><div class="timer-fill" id="funFill"></div></div>'
+    +'<div class="fun-hint" id="funHint">יש לכם 30 שניות! הקבוצות האחרות שופטות אם הצלחתם 👀</div>'
+    +'<div class="fun-actions">'
+    +'<button type="button" class="fun-yes" id="funYes">הצליחו! 😂</button>'
+    +'<button type="button" class="fun-no" id="funNo">לא הצליחו</button>'
+    +"</div><div id='fb'></div></div>");
+  beep(660,.12);
+  var left=30,lastWhole=30;
+  var iv=setInterval(function(){
+    left=Math.max(0,left-0.1);
+    var num=$("funTimer"),fill=$("funFill");
+    if(!num||!fill){clearInterval(iv);return;}
+    var whole=Math.ceil(left);
+    num.textContent=whole;
+    fill.style.width=(left/30*100)+"%";
+    if(left<=5){num.classList.add("urgent");fill.classList.add("urgent");}
+    if(whole!==lastWhole){lastWhole=whole;if(whole<=3&&whole>0)beep(980,.09);}
+    if(left<=0){
+      clearInterval(iv);beep(520,.3);
+      num.textContent="⏰";
+      $("funHint").textContent="נגמר הזמן! הצלחתם לפני הצלצול? הקבוצות האחרות מחליטות 👀";
+    }
+  },100);
+  function judge(ok){
+    clearInterval(iv);
+    $("funYes").disabled=true;$("funNo").disabled=true;
+    resolveFunny(ok,cultureId,fun);
+  }
+  $("funYes").addEventListener("click",function(){judge(true);});
+  $("funNo").addEventListener("click",function(){judge(false);});
+}
+function resolveFunny(ok,cultureId,fun){
+  var team=G.teams[G.current],reward="";
+  if(ok){
+    beep(880,.18);setTimeout(function(){beep(1174,.25);},160);
+    confetti(45);
+    reward=awardStamp(team,cultureId);
+    if(G.learned.indexOf(fun.fact)<0)G.learned.push(fun.fact);
+  }else beep(300,.2);
+  renderAll();
+  $("fb").innerHTML=(ok?'<div class="celebrate" aria-hidden="true"><span>😂</span><span>🎉</span><span>⭐</span><span>🎊</span><span>😂</span></div>':"")
+    +feedbackHtml(ok,fun.fact,reward,ok?"😂 הצליחו! כל הכבוד!":"😅 לא נורא, בפעם הבאה!");
+  $("fb").scrollIntoView({behavior:"smooth",block:"nearest"});
+  wireContinue(function(){
+    if(G.mode==="long"&&stampCount(team)>=5&&!team.finalTried){
+      team.finalTried=true;
+      setStatus("⭐ ל"+esc(team.name)+" יש 5 חותמות! הגיע זמן אתגר הגמר…");
+      setTimeout(openFinal,500);
+    }else endTurn();
+  });
+}
+
+/* ================= SPECIALS ================= */
+function openBridge(){
+  var team=G.teams[G.current];
+  var others=G.teams.map(function(t,i){return {t:t,i:i};}).filter(function(x){return x.i!==G.current;});
+  openModal(chipHtml("🌉 גשר החברות","#0f766e")+"<h2>בונים גשר לקבוצה אחרת</h2>"
+    +'<p class="q">'+esc(team.name)+', בחרו קבוצה לבנות איתה גשר — שתי הקבוצות מקבלות נקודה. כי שיתוף פעולה מנצח!</p>'
+    +'<div class="opts">'+others.map(function(x){
+        return '<button type="button" data-i="'+x.i+'"><span class="dot" style="display:inline-block;width:18px;height:18px;border-radius:50%;background:'+x.t.color+';vertical-align:-3px;margin-inline-end:8px"></span>'+esc(x.t.name)+"</button>";
+      }).join("")+"</div><div id='fb'></div>");
+  Array.prototype.forEach.call(document.querySelectorAll(".opts button"),function(btn){
+    btn.addEventListener("click",function(){
+      var other=G.teams[+btn.dataset.i];
+      team.score+=1;other.score+=1;beep(880,.15);renderAll();
+      Array.prototype.forEach.call(document.querySelectorAll(".opts button"),function(b){b.disabled=true;});
+      $("fb").innerHTML=feedbackHtml(true,"בכל התרבויות, שיתוף פעולה ועזרה הדדית הם חלק מהאירוח הטוב.",
+        "<b>"+esc(team.name)+"</b> ו<b>"+esc(other.name)+"</b> קיבלו נקודה כל אחת 🌉");
+      wireContinue(endTurn);
+    });
+  });
+}
+function openMarket(){
+  var team=G.teams[G.current];
+  var missing=CULTURE_IDS.filter(function(id){return !team.stamps[id];});
+  if(team.dup>0&&missing.length){
+    openModal(chipHtml("🧺 שוק החליפין","#d97706")+"<h2>מחליפים חותמת כפולה</h2>"
+      +'<p class="q">'+esc(team.name)+', יש לכם '+team.dup+' חותמות כפולות. בחרו חותמת חסרה לקבל תמורת אחת מהן:</p>'
+      +'<div class="opts">'+missing.map(function(id){
+          return '<button type="button" data-id="'+id+'">'+CULTURES[id].icon+" "+esc(CULTURES[id].name)+"</button>";
+        }).join("")+"</div><div id='fb'></div>");
+    Array.prototype.forEach.call(document.querySelectorAll(".opts button"),function(btn){
+      btn.addEventListener("click",function(){
+        team.dup--;team.stamps[btn.dataset.id]=true;beep(880,.15);renderAll();
+        Array.prototype.forEach.call(document.querySelectorAll(".opts button"),function(b){b.disabled=true;});
+        $("fb").innerHTML=feedbackHtml(true,"בשוק נפגשות תרבויות ומחליפות ביניהן — בדיוק כמו סביב השולחן שלנו.",
+          "קיבלתם את חותמת "+CULTURES[btn.dataset.id].icon+" <b>"+esc(CULTURES[btn.dataset.id].name)+"</b>!");
+        wireContinue(function(){
+          if(G.mode==="long"&&stampCount(team)>=5&&!team.finalTried){team.finalTried=true;setTimeout(openFinal,500);}
+          else endTurn();
+        });
+      });
+    });
+  }else{
+    openModal(chipHtml("🧺 שוק החליפין","#d97706")+"<h2>השוק סגור… בינתיים</h2>"
+      +'<p class="q">'+esc(team.name)+', אין לכם חותמת כפולה להחלפה. אספו חותמת כפולה בתחנת תרבות שכבר ביקרתם בה, וחזרו לשוק!</p>'
+      +"<div id='fb'></div>");
+    $("fb").innerHTML='<button class="continue-btn" id="continueBtn">ממשיכים ➜</button>';
+    wireContinue(endTurn);
+  }
+}
+function openParty(){
+  var team=G.teams[G.current];
+  openModal(chipHtml("🎉 חגיגה!","#b91c1c")+"<h2>כולם חוגגים סביב השולחן</h2>"
+    +'<p class="q">'+esc(team.name)+', נחתתם על משבצת החגיגה — קיבלתם תור נוסף! הטילו שוב את הקובייה.</p>'
+    +"<div id='fb'></div>");
+  $("fb").innerHTML='<button class="continue-btn" id="continueBtn">🎲 תור נוסף!</button>';
+  beep(1046,.2);
+  wireContinue(function(){G.busy=false;G.extraTurn=true;renderAll();
+    setStatus("🎉 "+esc(team.name)+" חוגגת ומטילה שוב!");});
+}
+
+/* ================= TURN FLOW ================= */
+function endTurn(){
+  var team=G.teams[G.current];
+  team.turns++;
+  G.busy=false;
+  /* round limits: short 6, medium 12, long 20 (or a stamp victory in long) */
+  var roundLimit={short:6,medium:12,long:20}[G.mode]||20;
+  if(G.teams.every(function(t){return t.turns>=roundLimit;})){
+    endGame(winnerByScore(),"rounds");return;
+  }
+  G.current=(G.current+1)%G.teams.length;
+  if(G.current===0)G.round++;
+  renderAll();
+  setStatus("עכשיו התור של <b>"+esc(G.teams[G.current].name)+"</b> — הטילו קובייה 🎲"
+    +(G.mode==="long"&&stampCount(G.teams[G.current])>=5?" או נסו את ⭐ אתגר הגמר!":""));
+}
+function winnerByScore(){
+  var best=0;
+  G.teams.forEach(function(t,i){
+    if(t.score>G.teams[best].score||(t.score===G.teams[best].score&&stampCount(t)>stampCount(G.teams[best])))best=i;
+  });
+  return best;
+}
+function endGame(winnerIdx,how){
+  G.over=true;G.busy=false;renderAll();
+  var w=G.teams[winnerIdx];
+  var sorted=G.teams.slice().sort(function(a,b){return b.score-a.score||stampCount(b)-stampCount(a);});
+  var learned=G.learned.length?G.learned.slice(-6):["בכל התרבויות מקבלים את האורח בכבוד ורוצים שירגיש בבית."];
+  openModal('<div class="win"><div class="trophy">🏆</div>'
+    +"<h2>"+esc(w.name)+" מנצחת!</h2>"
+    +'<p class="q">'+(how==="final"
+        ?"אספתם חותמות מ־5 תרבויות שונות והזמנתם את האורח האחרון לשולחן. אתם המארחים הכי טובים! 🍽️"
+        :"המשחק הסתיים, ו"+esc(w.name)+" עם הניקוד הגבוה ביותר. כל הכבוד לכל הקבוצות!")+"</p>"
+    +'<table class="final-table"><tr><th>קבוצה</th><th>נקודות</th><th>חותמות</th></tr>'
+    +sorted.map(function(t){return "<tr><td>"+(t===w?"🏆 ":"")+esc(t.name)+"</td><td>"+t.score+"</td><td>"+stampCount(t)+"/7</td></tr>";}).join("")
+    +"</table>"
+    +'<div class="learned"><b>📚 מה למדנו סביב השולחן?</b><ul>'
+    +learned.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")
+    +"</ul></div>"
+    +'<button class="continue-btn" id="againBtn">🎲 משחק חדש</button></div>');
+  $("againBtn").addEventListener("click",function(){
+    closeModal();$("screen-game").classList.add("hidden");$("screen-open").classList.remove("hidden");
+    window.scrollTo(0,0);
+  });
+  confetti();beep(1046,.35);setTimeout(function(){beep(1318,.35);},220);
+}
+function confetti(count){
+  var colors=["#e11d48","#2563eb","#059669","#d97706","#7c3aed","#0891b2","#facc15"];
+  for(var i=0;i<(count||110);i++){
+    var d=document.createElement("div");d.className="confetti";
+    var s=7+Math.random()*8;
+    d.style.left=Math.random()*100+"vw";d.style.width=s+"px";d.style.height=s*0.55+"px";
+    d.style.background=colors[i%colors.length];
+    d.style.animationDuration=(2.2+Math.random()*2.2)+"s";
+    d.style.animationDelay=(Math.random()*0.7)+"s";
+    document.body.appendChild(d);
+    (function(el){setTimeout(function(){el.remove();},5200);})(d);
+  }
+}
+
+/* ================= CULTURE INFO ================= */
+var CULTURE_ABOUT={
+  jew:"התרבות היהודית היא עתיקה מאוד. ביום שבת נחים, מדליקים נרות ועושים קידוש. בחגים כמו חנוכה, פסח וסוכות יש מנהגים ומאכלים מיוחדים, והרבה משפחות אוהבות לארח סביב שולחן גדול.",
+  arab:"המוסלמים מאמינים באסלאם ומדברים ערבית. בחודש רמדאן צמים ביום ושוברים את הצום בערב בארוחת אפטאר. אחרי רמדאן חוגגים את עיד אל־פיטר. האירוח חשוב מאוד, עם קפה ומתוקים כמו כנאפה.",
+  christ:"הנוצרים מאמינים בישו ומתפללים בכנסייה. בחג המולד חוגגים את לידת ישו ומקשטים עץ, ובפסחא מציינים את תחייתו. בית לחם, נצרת וירושלים הן ערים קדושות לנוצרים.",
+  druze:"הדרוזים חיים בעיקר בכפרים בצפון ובכרמל, כמו דאלית אל־כרמל וירכא. הדת הדרוזית סגורה ואי אפשר להצטרף אליה מבחוץ. בחג הנביא שועייב מכבדים את יתרו, והדגל הדרוזי הוא בחמישה צבעים.",
+  bedouin:"הבדואים הם שבטים ערביים שחיו במדבר, בעיקר בנגב. פעם הם נדדו עם העדרים וגרו באוהל משיער עזים. האירוח אצלם מפורסם: יושבים בשיג, שותים קפה מר בספלים קטנים ומקבלים כל אורח בכבוד.",
+  eth:"ביתא ישראל הם יהודים מאתיופיה שעלו לישראל. בחג הסיגד הם מתפללים ומביעים כמיהה לירושלים. בטקס הבונה קולים פולי קפה ומגישים אותו לאט לאורחים, ואוכלים אינג'רה, לחם שטוח מקמח טף.",
+  circ:"הצ'רקסים הגיעו מהרי הקווקז, ובישראל יש שני כפרים צ'רקסיים: כפר כמא וריחאניה. הם שומרים על שפה ומנהגים משלהם, רוקדים ריקוד מסורתי על קצות האצבעות, ואוכלים חלוז', מאפה גבינה מטוגן."
+};
+function bindCultureButtons(root){
+  Array.prototype.forEach.call(root.querySelectorAll("[data-culture]"),function(btn){
+    btn.addEventListener("click",function(){showCulture(btn.dataset.culture);});
+  });
+}
+function showCulture(id){
+  var c=CULTURES[id];if(!c||!CULTURE_ABOUT[id])return;
+  openModal('<div class="culture-card">'
+    +'<button class="close-x" id="cultureClose" aria-label="סגירה">✕</button>'
+    +'<div class="creator-icon" style="background:'+c.color+'" aria-hidden="true">'+c.icon+"</div>"
+    +"<h2>"+esc(c.name)+"</h2>"
+    +'<p class="culture-text">'+esc(CULTURE_ABOUT[id])+"</p>"
+    +'<button class="continue-btn" id="cultureOk">סגירה</button></div>',"culture-sheet");
+  $("cultureClose").addEventListener("click",closeModal);
+  $("cultureOk").addEventListener("click",closeModal);
+  var overlay=document.querySelector(".overlay");
+  overlay.addEventListener("click",function(e){if(e.target===overlay)closeModal();});
+  $("cultureOk").focus();
+}
+
+/* ================= CREATORS ================= */
+var CREATORS={
+  avishai:{name:"אבישי",icon:"💻",role:"מעצב, מתכנת ובונה האתר",
+    text:"עיצב את המשחק, תכנת ובנה את האתר, ובדק שהכול עובד.",
+    list:["עיצב את הלוח, הצבעים והמראה של המשחק.",
+          "תכנת את הקובייה, התורות, האתגרים, הטיימר, החותמות והניקוד.",
+          "בנה את האתר כך שיעבוד גם בטלפון וגם במקרן בכיתה.",
+          "הוסיף את המשימות המצחיקות, ההסברים על התרבויות וכפתורי היוצרים.",
+          "בדק את המשחק ותיקן בעיות עד שהכול עבד."]},
+  rani:{name:"רני",icon:"✏️",role:"שאלות, משימות והוראות",
+    text:"כתב את השאלות והמשימות המצחיקות ואת הוראות המשחק, כדי שכל קבוצה תוכל לשחק לבד.",
+    list:["כתב שאלות לכל שבע התרבויות.",
+          "חשב על המשימות המצחיקות.",
+          "כתב את הוראות המשחק בשפה פשוטה.",
+          "בדק שהשאלות ברורות ולא קשות מדי.",
+          "עזר לנסח את ההסברים הקצרים על התרבויות."]},
+  nitai:{name:"ניתאי",icon:"🎤",role:"בדיקת המשחק והצגה",
+    text:"בדק את המשחק עם הקבוצה, עזר לאזן את הקושי ומכין את ההצגה ביום המשחקים.",
+    list:["שיחק במשחק בבדיקות עם הקבוצה.",
+          "בדק שהקושי מאוזן ולא קל או קשה מדי.",
+          "מצא בעיות והציע תיקונים.",
+          "בדק שהמשחק ברור גם למי שלא מכיר אותו.",
+          "מכין את ההצגה ליום המשחקים ויסביר את החוקים לקבוצה אחרת."]},
+  denis:{name:"דניס",icon:"🔎",role:"מחקר ובדיקת עובדות",
+    text:"חקר את שבע התרבויות ובדק שכל המידע במשחק נכון ומדויק.",
+    list:["חקר את שבע התרבויות שבמשחק.",
+          "בדק חגים, מנהגים, מאכלים וסמלים.",
+          "וידא שכל המידע במשחק נכון ומדויק.",
+          "עזר לבחור את העובדות הכי מעניינות לשאלות.",
+          "בדק את ההסברים הקצרים על כל תרבות."]}
+};
+function showCreator(id){
+  var c=CREATORS[id];if(!c)return;
+  openModal('<div class="creator-card">'
+    +'<button class="close-x" id="creatorClose" aria-label="סגירה">✕</button>'
+    +'<div class="creator-icon" aria-hidden="true">'+c.icon+"</div>"
+    +"<h2>"+esc(c.name)+"</h2>"
+    +'<div><span class="chip" style="background:var(--accent2)">'+esc(c.role)+"</span></div>"
+    +'<p class="creator-text">'+esc(c.text)+"</p>"
+    +(c.list?'<ul class="creator-list">'+c.list.map(function(item){return "<li>"+esc(item)+"</li>";}).join("")+"</ul>":"")
+    +'<button class="continue-btn" id="creatorOk">סגירה</button></div>',"creator-sheet");
+  $("creatorClose").addEventListener("click",closeModal);
+  $("creatorOk").addEventListener("click",closeModal);
+  var overlay=document.querySelector(".overlay");
+  overlay.addEventListener("click",function(e){if(e.target===overlay)closeModal();});
+  $("creatorOk").focus();
+}
+
+/* ================= REFLECTION (רפלקציה) ================= */
+function showReflection(){
+  openModal('<button class="close-x" id="reflClose" aria-label="סגירה">✕</button>'
+    +"<h2>💭 רפלקציה</h2>"
+    +'<div class="reflection">'
+    +'<p class="refl-names">אבישי · רני · ניתאי · דניס — כיתה ט׳2</p>'
+    +'<p class="refl-intro">עבודה של כל חברי הקבוצה יחד</p>'
+    +"<h3>1. איזו תרבות או תרבויות בחרנו להציג במשחק, ומדוע?</h3>"
+    +"<p>בחרנו לא להציג תרבות אחת, אלא שבע תרבויות שנפגשות בישראל: יהודית, ערבית־מוסלמית, נוצרית, דרוזית, בדואית, אתיופית וצ׳רקסית. הנושא של המשימה הוא מפגש תרבויות, ולא תרבות אחת מבודדת. בישראל חיים זה לצד זה אנשים עם חגים, אמונות ומנהגים שונים, והם נפגשים כל יום. ככה גם המשחק מעניין יותר: כל נחיתה בלוח היא הפתעה מתרבות אחרת, ואי אפשר לנצח אם מכירים רק את התרבות של עצמנו, כי צריך חותמות מחמש תרבויות שונות לפחות.</p>"
+    +"<h3>2. מה למדנו במהלך הכנת המשחק שלא ידענו קודם?</h3>"
+    +"<p>למדנו הרבה דברים חדשים. למשל, על חג הסיגד של ביתא ישראל — שהוא ב־29 בחשוון, שיש בו צום ותפילה בהובלת הקסים, ושהוא מבטא כמיהה לירושלים וחידוש ברית. גם טקס הבונה הפתיע אותנו: קולים את פולי הקפה מול האורחים, מבשלים בג׳בנה ושותים בשלושה סבבים — זה טקס חברתי שלם, לא סתם קפה. על הצ׳רקסים כמעט לא ידענו כלום לפני העבודה: לא על כפר כמא וריחאניה, לא על הריקוד על קצות האצבעות ולא על החלוז׳. למדנו גם שהדת הדרוזית סגורה ואי אפשר להצטרף אליה מבחוץ, ושאצל הבדואים יש מקום מיוחד לאירוח שנקרא שיג או דיוואן, שבו שותים קפה מר בספלים קטנים כטקס של כבוד. הבנו שמאחורי כל מנהג יש סיפור.</p>"
+    +"<h3>3. מה היו התפקידים שלנו בקבוצה, ובמה תרמנו?</h3>"
+    +"<p>חילקנו את העבודה כך שכל אחד לקח תחום אחד ועשה אותו טוב: אבישי עיצב, תכנת ובנה את האתר ובדק שהכול עובד; רני כתב את השאלות, המשימות המצחיקות וההוראות; ניתאי בדק את המשחק, איזן את הקושי ומכין את ההצגה; ודניס חקר את שבע התרבויות ובדק שכל המידע נכון ומדויק. יחד חשבנו על הרעיון של שולחן אירוח אחד ודרכון החותמות, ניסחנו את ההסברים הקצרים על התרבויות, ושיחקנו במשחק שוב ושוב כדי לוודא שקבוצה אחרת יכולה לפתוח אותו ולשחק בלי עזרה מאיתנו.</p>"
+    +"<h3>4. מה היה האתגר המרכזי במהלך העבודה שלנו?</h3>"
+    +"<p>האתגר המרכזי היה האיזון בין כיף ללמידה ולדיוק. מצד אחד רצינו משחק שבאמת כיף לשחק בו, עם משימות מצחיקות וצחוקים, לא מבחן בתחפושת. מצד שני, היה חשוב שהמידע יהיה נכון ומדויק, ושלא נהפוך תרבויות שלמות לסטריאוטיפים של אוכל ובגדים. זה קשה, כי במשחק צריך שאלות קצרות וברורות, אבל תרבות היא דבר גדול ומורכב. הפתרון שלנו היה לגוון: שאלות ידע, נכון/לא נכון, משימות מצחיקות ואתגרי ״אורח בא״ על התנהגות מכבדת, ותמיד להוסיף הסבר קצר שנותן את הסיפור מאחורי העובדה. בדקנו כל עובדה לפני שהיא נכנסה למשחק, כדי לא ללמד משהו לא נכון, ודאגנו שההומור יצחק עם התרבויות — לא עליהן.</p>"
+    +"<h3>5. כיצד התמודדנו עם חילוקי דעות או קשיים בקבוצה?</h3>"
+    +"<p>בהתחלה היה לנו ויכוח: חלק מאיתנו רצו פשוט משחק טריוויה עם שאלות, כי זה הכי קל ומהיר, וחלק חשבו שטריוויה רגילה תהיה משעממת. במקום להתווכח עד שמישהו יתעצבן, ניסינו: שיחקנו גרסה קטנה של טריוויה בלבד, וראינו בעצמנו שזה נגמר מהר ולא מרגש. אז הצבענו והחלטנו על לוח עם אתגרים מגוונים — קובייה, חותמות, משימות מצחיקות ומשבצות מיוחדות. גם חלוקת התפקידים עזרה מאוד: כשכל אחד אחראי על תחום אחד, יש פחות ויכוחים על כל פרט קטן, וכל אחד סומך על האחר בתחום שלו. למדנו שוויכוח בקבוצה לא חייב להיות בעיה — אם מנסים ובודקים, הוא יכול לשפר את התוצאה.</p>"
+    +"<h3>6. איזה חלק במשחק אנחנו הכי אוהבים או גאים בו?</h3>"
+    +"<p>אנחנו הכי גאים בשני דברים: דרכון החותמות ומשבצת גשר החברות. הדרכון הוא הלב של המשחק, כי הוא הופך את הרעיון של מפגש תרבויות לחוק של המשחק עצמו — אי אפשר לנצח בלי לאסוף חותמות מחמש תרבויות שונות, אז חייבים להכיר את האחרים. וגשר החברות הוא המשבצת שבה שתי קבוצות מקבלות נקודה יחד, כלומר עוזרים ליריב ומקבלים על זה פרס. ברוב המשחקים מנצחים רק כשמישהו אחר מפסיד, ואצלנו יש רגע שבו שיתוף פעולה משתלם לכולם. בעינינו זה בדיוק המסר של מפגש תרבויות, וזה שהוא חלק מהחוקים ולא רק משפט יפה בסוף — זה מה שאנחנו הכי גאים בו.</p>"
+    +"<h3>7. האם העבודה על המשחק שינתה את הדרך שבה אנחנו מסתכלים על תרבויות אחרות?</h3>"
+    +"<p>כן, בהחלט. לפני העבודה, מנהגים של תרבויות אחרות נראו לנו לפעמים פשוט ״מוזרים״ — כי לא הבנו אותם. אחרי שחקרנו וכתבנו את האתגרים, התחלנו לראות שמאחורי כל מנהג יש ערך שאנחנו מכירים גם מהחיים שלנו: אירוח, משפחה, חגים, כבוד להורים ולמבוגרים ורצון להשתייך. הצורה שונה — קפה מר בספל קטן, שלושה סבבים של בונה, תפוח בדבש — אבל הרעיון דומה. הבנו גם ששונות היא לא בעיה שצריך לפתור: לא צריך שכולם יהיו אותו דבר כדי לשבת סביב שולחן אחד; צריך סקרנות וכבוד, ולשאול במקום לנחש. בסוף, מפגש תרבויות לא קורה במשחק — הוא קורה כשפוגשים אנשים באמת.</p>"
+    +"</div>"
+    +'<button class="continue-btn" id="reflOk">סגירה</button>');
+  $("reflClose").addEventListener("click",closeModal);
+  $("reflOk").addEventListener("click",closeModal);
+  var overlay=document.querySelector(".overlay");
+  overlay.addEventListener("click",function(e){if(e.target===overlay)closeModal();});
+}
+
+/* ================= PRESENTATION (הצגת המצגת) ================= */
+var presIndex=0;
+function presSlides(){
+  var cultures=CULTURE_IDS.map(function(id){
+    return '<div class="pc"><div class="ic" style="color:'+CULTURES[id].color+'">'+CULTURES[id].icon+'</div>'
+      +'<div class="nm">'+esc(CULTURES[id].name)+'</div></div>';
+  }).join("");
+  var steps=["מטילים קובייה 🎲","מתקדמים בלוח","נוחתים בתחנת תרבות","עונים על שאלה או מבצעים משימה","מקבלים חותמת ונקודות 🏅"]
+    .map(function(s,i){return '<div class="st"><div class="num">'+(i+1)+'</div><div class="tx">'+s+'</div></div>';}).join("");
+  var funny=[["🐪","רכיבה על גמל דמיוני במדבר"],["🕺","ריקוד כתפיים אתיופי – רק הכתפיים זזות"],
+             ["👣","הליכה על קצות האצבעות כמו רקדן צ׳רקסי"],["🛖","בניית סוכה בפנטומימה, בלי לדבר"]]
+    .map(function(f){return '<div class="fc"><div class="ic">'+f[0]+'</div><div class="tx">'+f[1]+'</div></div>';}).join("");
+  var people=["avishai","rani","nitai","denis"].map(function(id){
+    var c=CREATORS[id];
+    return '<div class="person"><div class="ic">'+c.icon+'</div><div class="nm">'+esc(c.name)+'</div>'
+      +'<div class="role">'+esc(c.role)+'</div></div>';
+  }).join("");
+  return [
+    /* 1 */
+    '<div class="pres-kicker">🍽️</div>'
+    +'<h2>שולחן אחד<br><span class="hl">המירוץ בין התרבויות</span></h2>'
+    +'<p>משחק לוח אינטראקטיבי על שבע תרבויות שנפגשות בישראל</p>'
+    +'<div class="pres-names"><span>אבישי</span><span>רני</span><span>ניתאי</span><span>דניס</span></div>'
+    +'<div class="pres-class">כיתה ט׳2</div>',
+    /* 2 */
+    '<div class="pres-kicker">💡</div><h2>הרעיון שלנו</h2>'
+    +'<p>כל הקבוצות מארחות סביב <b>שולחן אחד</b>.</p>'
+    +'<p>נוסעים בלוח, פוגשים תרבויות, עונים על שאלות ומבצעים משימות — ואוספים חותמות בדרכון הקבוצה. 📘</p>',
+    /* 3 */
+    '<h2>שבע התרבויות</h2>'
+    +'<div class="pres-cultures">'+cultures+'</div>'
+    +'<p class="pres-note">לוחצים על תרבות במשחק ומקבלים הסבר קצר עליה 👆</p>',
+    /* 4 — הוראות המשחק המלאות */
+    '<h2>איך משחקים? 🎲</h2>'
+    +'<div class="pres-steps">'+steps+'</div>'
+    +'<div class="pres-how">'
+    +'<div class="how"><h3>🎯 המטרה</h3><p>כל קבוצה מארחת סביב שולחן אחד. אוספים חותמות של תרבויות בדרכון הקבוצה וצוברים נקודות.</p></div>'
+    +'<div class="how"><h3>🎲 קובייה ותנועה</h3><p>בתור שלכם מטילים קובייה ומתקדמים על הלוח המעגלי. נוחתים בתחנת תרבות — ונפתח אתגר מאותה תרבות.</p></div>'
+    +'<div class="how"><h3>❓ אתגרים ומשימות מצחיקות</h3><p>עונים יחד על שאלת ידע או נכון/לא נכון, או מבצעים משימה מצחיקה ב־30 שניות 😂. הקבוצות האחרות שופטות אם הצלחתם.</p></div>'
+    +'<div class="how"><h3>🏅 חותמות ונקודות</h3><p>תשובה נכונה או משימה שהצליחה = חותמת התרבות + 10 נקודות. חותמת שכבר יש לכם = 5 נקודות וחותמת כפולה להחלפה בשוק החליפין.</p></div>'
+    +'<div class="how"><h3>⏱️ אורך המשחק</h3><p>בוחרים לפני שמתחילים: קצר — 6 סיבובים, בינוני — 12 סיבובים, ארוך — 20 סיבובים. יש 89 שאלות ומשימות בהגרלה אקראית בלי חזרות.</p></div>'
+    +'<div class="how"><h3>🏆 איך מנצחים?</h3><p>במשחק קצר ובינוני: הכי הרבה נקודות בסוף הסיבובים. במשחק ארוך אפשר גם לנצח מוקדם: חותמות מחמש תרבויות שונות + תשובה נכונה באתגר הגמר ״האורח האחרון״ ⭐</p></div>'
+    +'</div>',
+    /* 5 */
+    '<h2>מה יש במשחק?</h2>'
+    +'<div class="pres-stats">'
+    +'<div class="stat"><div class="big">89</div><div class="cap">שאלות ומשימות</div></div>'
+    +'<div class="stat"><div class="big">12</div><div class="cap">אתגרים לכל תרבות</div></div>'
+    +'<div class="stat"><div class="big">🎲</div><div class="cap">הגרלה אקראית בלי חזרות</div></div>'
+    +'</div>'
+    +'<p class="pres-note">משחק קצר, בינוני או ארוך — אפשר לשחק כמה סבבים,<br>וכל פעם יוצא משהו אחר!</p>',
+    /* 6 */
+    '<div class="pres-kicker">😂</div><h2>המשימות המצחיקות</h2>'
+    +'<div class="pres-cards">'+funny+'</div>'
+    +'<p class="pres-note">ההומור מכבד את כל התרבויות — צוחקים <b>עם</b>, לא על ❤️</p>',
+    /* 7 */
+    '<div class="pres-kicker">📚</div><h2>מה למדנו?</h2>'
+    +'<p>כל תרבות חוגגת אחרת, אבל בכולן האירוח חשוב: מקבלים אורח בכבוד, עם אוכל ושתייה, וגורמים לו להרגיש בבית.</p>'
+    +'<p>למדנו גם לבדוק עובדות לפני שכותבים שאלה. 🔎</p>',
+    /* 8 */
+    '<h2>מי עשה מה?</h2>'
+    +'<div class="pres-people">'+people+'</div>'
+    +'<p class="pres-note">עבודה של כל חברי הקבוצה יחד 🤝</p>',
+    /* 9 */
+    '<div class="pres-kicker">🎉</div><h2>עכשיו תורכם לשחק!</h2>'
+    +'<p>מזמינים קבוצה אחרת לנסות את המשחק —<br>להטיל קובייה, לאסוף חותמות ולהזמין את האורח האחרון לשולחן.</p>'
+    +'<p>תודה רבה! 🙏</p>'
+    +'<button type="button" class="pres-back" id="presBack">🎲 חזרה למשחק</button>'
+  ];
+}
+function showPresentation(){
+  presIndex=0;
+  closeModal();
+  var old=$("presRoot"); if(old) old.remove();
+  var root=document.createElement("div");
+  root.id="presRoot"; root.className="pres";
+  root.setAttribute("role","dialog"); root.setAttribute("aria-modal","true");
+  root.setAttribute("aria-label","הצגת המצגת");
+  root.innerHTML=
+    '<div class="pres-top"><span class="pres-name">🎤 שולחן אחד – המצגת</span>'
+    +'<span class="pres-count" id="presCount"></span>'
+    +'<button type="button" class="pres-icon-btn" id="presFull" aria-label="מסך מלא" title="מסך מלא">⛶</button>'
+    +'<button type="button" class="pres-icon-btn" id="presClose" aria-label="סגירת המצגת וחזרה למשחק" title="סגירה">✕</button></div>'
+    +'<div class="pres-stage" id="presStage" title="לחיצה עוברת לשקופית הבאה">'
+    +'<div class="pres-slide" id="presSlide" aria-live="polite"></div></div>'
+    +'<div class="pres-controls">'
+    +'<button type="button" class="pres-nav prev" id="presPrev">הקודם ➡</button>'
+    +'<div class="pres-dots" id="presDots"></div>'
+    +'<button type="button" class="pres-nav next" id="presNext">⬅ הבא</button>'
+    +'</div>';
+  document.body.appendChild(root);
+  document.body.style.overflow="hidden";
+  var slides=presSlides();
+  $("presDots").innerHTML=slides.map(function(_,i){
+    return '<button type="button" data-slide="'+i+'" aria-label="שקופית '+(i+1)+'"></button>';
+  }).join("");
+  function render(){
+    $("presSlide").innerHTML=slides[presIndex];
+    $("presCount").textContent="שקופית "+(presIndex+1)+" מתוך "+slides.length;
+    $("presPrev").disabled=(presIndex===0);
+    $("presNext").disabled=(presIndex===slides.length-1);
+    Array.prototype.forEach.call($("presDots").children,function(d,i){
+      d.className=(i===presIndex?"on":"");
+      if(i===presIndex)d.setAttribute("aria-current","true");else d.removeAttribute("aria-current");
+    });
+    var back=$("presBack");
+    if(back)back.addEventListener("click",function(e){e.stopPropagation();closePresentation();});
+  }
+  function go(n){
+    presIndex=Math.max(0,Math.min(slides.length-1,n));
+    render();
+  }
+  root._presGo=go; root._presRender=render;
+  $("presNext").addEventListener("click",function(){go(presIndex+1);});
+  $("presPrev").addEventListener("click",function(){go(presIndex-1);});
+  $("presDots").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(b)go(+b.dataset.slide);
+  });
+  $("presStage").addEventListener("click",function(e){
+    if(e.target.closest("button"))return;
+    go(presIndex+1);
+  });
+  $("presClose").addEventListener("click",closePresentation);
+  $("presFull").addEventListener("click",function(){
+    try{
+      if(document.fullscreenElement){document.exitFullscreen();}
+      else if(root.requestFullscreen){var p=root.requestFullscreen(); if(p&&p.catch)p.catch(function(){});}
+    }catch(e){}
+  });
+  render();
+  $("presNext").focus();
+}
+function closePresentation(){
+  var root=$("presRoot");
+  try{ if(document.fullscreenElement)document.exitFullscreen(); }catch(e){}
+  if(root)root.remove();
+  document.body.style.overflow="";
+  var b=($("screen-game").classList.contains("hidden")?$("presBtn"):$("presBtn2")); if(b)b.focus();
+}
+document.addEventListener("keydown",function(e){
+  var root=$("presRoot"); if(!root)return;
+  if(e.key==="Escape"){closePresentation();}
+  else if(e.key==="ArrowLeft"||e.key===" "||e.key==="PageDown"){e.preventDefault();root._presGo(presIndex+1);}
+  else if(e.key==="ArrowRight"||e.key==="PageUp"){e.preventDefault();root._presGo(presIndex-1);}
+  else if(e.key==="Home"){e.preventDefault();root._presGo(0);}
+  else if(e.key==="End"){e.preventDefault();root._presGo(8);}
+});
+</script>
+</body>
+</html>
