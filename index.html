@@ -408,6 +408,99 @@ footer{text-align:center;color:var(--muted);font-weight:700;margin-top:26px;font
   .wrap{max-width:1320px}
   .game-grid{grid-template-columns:minmax(0,1fr) 400px}
 }
+
+/* ================= FIT-TO-SCREEN (computer / projector) =================
+   The whole wheel must be visible without scrolling the page:
+   the game screen is exactly 100dvh, the board diameter is derived
+   from the free height, and only the side panel may scroll internally. */
+@media(min-width:861px){
+  html:has(#screen-game:not(.hidden)),
+  body:has(#screen-game:not(.hidden)){height:100dvh;overflow:hidden}
+  body:has(#screen-game:not(.hidden)){min-height:0}
+  .wrap:has(#screen-game:not(.hidden)){height:100dvh;max-width:min(1560px,100%);
+    padding:12px 24px;display:flex;flex-direction:column}
+  #screen-game:not(.hidden){flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+
+  /* compact one-line header */
+  .topbar{flex:none;flex-wrap:nowrap;margin-bottom:10px}
+  .turn-banner{font-size:clamp(20px,2vw,26px);padding:9px 18px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .turn-banner small{display:inline;margin-inline-start:14px;font-size:14.5px}
+  .icon-btn{flex:none;padding:10px 16px;white-space:nowrap}
+
+  .game-grid{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,1fr) 360px;
+    gap:20px;align-items:stretch}
+  .board-card{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:14px;min-height:0;overflow:hidden}
+  /* diameter = free width, or screen height minus header + legend + paddings */
+  .board{flex:none;width:min(100%,calc(100dvh - 232px),820px)}
+  .tile .ic{font-size:clamp(17px,3.9dvh,30px)}
+  .tile .nm{font-size:clamp(9.5px,1.7dvh,13px)}
+  .pawn{font-size:clamp(11px,2.2dvh,17px)}
+  .board .table-center .big{font-size:clamp(30px,7dvh,54px)}
+  .board .table-center .cap{font-size:clamp(14px,2.7dvh,21px)}
+  .board .table-center .sub{font-size:clamp(11px,1.9dvh,15px)}
+  .legend{flex:none;margin-top:10px;gap:6px}
+  .legend span,.legend button{font-size:13px;min-height:36px;padding:5px 11px;
+    display:inline-flex;align-items:center}
+
+  /* side panel: full height, scrolls only inside itself if needed */
+  .side{height:100%;min-height:0;overflow-y:auto;position:static;gap:14px;
+    padding-inline-end:2px;scrollbar-width:thin}
+  .panel{padding:16px}
+  .dice{width:84px;height:84px}
+  .roll-btn{font-size:21px;padding:16px 10px}
+  .status-line{font-size:16.5px;margin-top:10px}
+  .score-row{padding:8px 10px}
+  .passport span{width:26px;height:26px;font-size:14px}
+}
+@media(min-width:861px) and (max-width:1100px){
+  .wrap:has(#screen-game:not(.hidden)){padding:12px 16px}
+  .game-grid{grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+}
+@media(min-width:1600px){
+  .game-grid{grid-template-columns:minmax(0,1fr) 400px}
+}
+
+/* opening screen: scale with screen height so it fits without scrolling */
+@media(min-width:1025px){
+  .wrap:has(#screen-open:not(.hidden)){padding:14px 32px 16px}
+  #screen-open{row-gap:6px}
+  .table-visual{width:min(210px,25dvh);height:min(210px,25dvh)}
+  .table-visual .plate{inset:20%;font-size:clamp(40px,7dvh,60px)}
+  .table-visual .orbit{width:clamp(42px,6.5dvh,56px);height:clamp(42px,6.5dvh,56px);
+    font-size:clamp(22px,3.6dvh,29px)}
+  .hero h1{font-size:clamp(42px,6.4dvh,66px)}
+  .hero p{font-size:18px;margin-top:10px;line-height:1.5}
+  .culture-strip{margin-top:16px}
+  #screen-open footer{margin-top:12px}
+  .credit-names{margin-top:8px}
+  .credit-names button{min-height:40px;padding:6px 16px}
+  .credit-hint{margin-top:6px}
+}
+@media(min-width:1025px) and (max-height:940px){
+  #screen-open .setup{padding:18px 24px}
+  .setup h2{font-size:22px}
+  .setup .lbl{font-size:16px;margin:12px 0 7px}
+  .seg button{font-size:16px;padding:9px 8px}
+  .team-row{margin-top:8px}
+  .team-row input{font-size:17px;padding:9px 14px}
+  .hero-actions{margin-top:16px;gap:10px}
+  .btn{font-size:18px;padding:12px 24px}
+  .culture-strip button{min-height:40px;padding:6px 14px}
+}
+@media(min-width:1025px) and (max-height:820px){
+  #screen-open .setup{padding:14px 22px}
+  .setup .lbl{margin:9px 0 6px}
+  .seg button{padding:7px 8px}
+  .team-row input{padding:7px 14px}
+  .hero-actions{margin-top:12px}
+  .btn{padding:10px 22px}
+  .hero p{font-size:17px}
+  .culture-strip button{min-height:36px}
+  #screen-open footer{font-size:14px;margin-top:8px}
+  .credit-names button{min-height:36px}
+}
 </style>
 </head>
 <body>
